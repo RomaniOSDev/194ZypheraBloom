@@ -1,0 +1,6 @@
+framework module Pods_194ZypheraBloom {
+  umbrella header "Pods-194ZypheraBloom-umbrella.h"
+
+  export *
+  module * { export * }
+}
