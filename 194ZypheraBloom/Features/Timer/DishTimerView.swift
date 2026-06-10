@@ -26,12 +26,14 @@ struct DishTimerView: View {
                         }
                     }
 
-                    FloatingActionButton(icon: "plus") {
-                        FeedbackManager.lightTap()
-                        viewModel.showAddSheet = true
+                    if !viewModel.isEmpty {
+                        FloatingActionButton(icon: "plus") {
+                            FeedbackManager.lightTap()
+                            viewModel.showAddSheet = true
+                        }
+                        .padding(.trailing, 16)
+                        .padding(.bottom, 12)
                     }
-                    .padding(.trailing, 16)
-                    .padding(.bottom, 16)
 
                     if viewModel.showConfetti {
                         ConfettiView().frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -74,6 +76,7 @@ struct DishTimerView: View {
                 presetsGrid
             }
             .padding(.top, 12)
+            .padding(.bottom, AppLayoutMetrics.tabBarClearance)
         }
         .appScrollScreenStyle()
     }
@@ -153,7 +156,7 @@ struct DishTimerView: View {
         }
         .listStyle(.plain)
         .appScrollScreenStyle()
-        .padding(.bottom, 80)
+        .appTabBarSafePadding()
         .onChange(of: scenePhase) { phase in
             if phase == .active { viewModel.tickTimers(isActive: true) }
         }

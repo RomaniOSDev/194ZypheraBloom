@@ -4,16 +4,16 @@ struct CustomTabBar: View {
     @Binding var selected: MainTab
 
     var body: some View {
-        HStack(spacing: 6) {
+        HStack(spacing: 4) {
             ForEach(MainTab.allCases, id: \.rawValue) { tab in
                 tabButton(tab)
             }
         }
         .padding(.horizontal, 10)
-        .padding(.vertical, 10)
+        .padding(.vertical, 8)
         .background(
             ZStack {
-                RoundedRectangle(cornerRadius: 24, style: .continuous)
+                RoundedRectangle(cornerRadius: 22, style: .continuous)
                     .fill(
                         LinearGradient(
                             colors: [
@@ -24,18 +24,18 @@ struct CustomTabBar: View {
                             endPoint: .bottomTrailing
                         )
                     )
-                RoundedRectangle(cornerRadius: 24, style: .continuous)
+                RoundedRectangle(cornerRadius: 22, style: .continuous)
                     .fill(AppDepthStyle.topSheen(highlighted: false))
             }
         )
         .overlay(
-            RoundedRectangle(cornerRadius: 24, style: .continuous)
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
                 .stroke(AppDepthStyle.borderGradient(highlighted: false), lineWidth: 1)
         )
         .compositingGroup()
-        .shadow(color: Color("AppPrimary").opacity(0.22), radius: 14, y: 6)
+        .shadow(color: Color("AppPrimary").opacity(0.22), radius: 12, y: 4)
         .padding(.horizontal, 16)
-        .padding(.bottom, 8)
+        .padding(.bottom, 6)
     }
 
     private func tabButton(_ tab: MainTab) -> some View {
@@ -46,7 +46,7 @@ struct CustomTabBar: View {
                 selected = tab
             }
         } label: {
-            VStack(spacing: 5) {
+            VStack(spacing: 3) {
                 ZStack {
                     if isSelected {
                         ZStack {
@@ -63,15 +63,15 @@ struct CustomTabBar: View {
                             Circle()
                                 .stroke(Color("AppTextPrimary").opacity(0.2), lineWidth: 1)
                         }
-                        .frame(width: 42, height: 42)
+                        .frame(width: 36, height: 36)
                     }
                     Image(systemName: tab.icon)
-                        .font(.system(size: 18, weight: .semibold))
+                        .font(.system(size: 16, weight: .semibold))
                         .foregroundStyle(isSelected ? Color("AppTextPrimary") : Color("AppTextSecondary"))
                 }
-                .frame(height: 42)
+                .frame(height: 36)
                 Text(tab.title)
-                    .font(.system(size: 10, weight: .bold))
+                    .font(.system(size: 9, weight: .bold))
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
                     .foregroundStyle(isSelected ? Color("AppTextPrimary") : Color("AppTextSecondary"))
@@ -83,7 +83,7 @@ struct CustomTabBar: View {
     }
 }
 
-enum MainTab: Int, CaseIterable {
+enum MainTab: Int, CaseIterable, Hashable {
     case home
     case recipes
     case kitchen

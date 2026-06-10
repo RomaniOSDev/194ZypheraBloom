@@ -75,9 +75,9 @@ struct EmptyStatePanel: View {
                     .padding(.top, 4)
             }
         }
-        .padding(24)
-        .appCard(highlighted: true, padding: 20, elevation: .floating)
-        .padding(.horizontal, 20)
+        .padding(20)
+        .appCard(highlighted: true, padding: 16, elevation: .floating)
+        .padding(.horizontal, 16)
     }
 }
 

@@ -86,6 +86,7 @@ struct HomeView: View {
                 .padding(.horizontal, 16)
                 .padding(.bottom, 24)
             }
+            .appTabBarSafePadding()
             .background {
                 AppBackgroundView()
             }

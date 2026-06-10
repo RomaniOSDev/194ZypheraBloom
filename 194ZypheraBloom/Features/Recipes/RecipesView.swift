@@ -5,6 +5,10 @@ struct RecipesView: View {
     @StateObject private var viewModel = RecipesViewModel()
     @State private var navigationPath = [Recipe]()
 
+    private var showsFloatingActionButton: Bool {
+        !(store.recipes.isEmpty && viewModel.searchText.isEmpty && viewModel.activeFilter == .all)
+    }
+
     var body: some View {
         NavigationStack(path: $navigationPath) {
             ZStack {
@@ -27,16 +31,18 @@ struct RecipesView: View {
                             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
                     }
 
-                    VStack {
-                        Spacer()
-                        HStack {
+                    if showsFloatingActionButton {
+                        VStack {
                             Spacer()
-                            FloatingActionButton(icon: "plus") {
-                                FeedbackManager.lightTap()
-                                viewModel.showAddSheet = true
+                            HStack {
+                                Spacer()
+                                FloatingActionButton(icon: "plus") {
+                                    FeedbackManager.lightTap()
+                                    viewModel.showAddSheet = true
+                                }
+                                .padding(.trailing, 20)
+                                .padding(.bottom, 12)
                             }
-                            .padding(.trailing, 20)
-                            .padding(.bottom, 16)
                         }
                     }
 
@@ -61,7 +67,11 @@ struct RecipesView: View {
                 }
             }
             .appNavigationChrome()
-            .searchable(text: $viewModel.searchText, prompt: "Search recipes")
+            .searchable(
+                text: $viewModel.searchText,
+                placement: .navigationBarDrawer(displayMode: .always),
+                prompt: "Search recipes"
+            )
             .navigationDestination(for: Recipe.self) { recipe in
                 RecipeDetailView(recipeID: recipe.id)
             }
@@ -130,7 +140,8 @@ struct RecipesView: View {
             ) {
                 viewModel.showAddSheet = true
             }
-            .padding(.top, 24)
+            .padding(.top, 16)
+            .padding(.bottom, AppLayoutMetrics.tabBarClearance)
         }
         .appScrollScreenStyle()
     }
@@ -142,7 +153,8 @@ struct RecipesView: View {
                 title: "No matches",
                 message: "Try another filter or search term."
             )
-            .padding(.top, 24)
+            .padding(.top, 16)
+            .padding(.bottom, AppLayoutMetrics.tabBarClearance)
         }
         .appScrollScreenStyle()
     }
@@ -180,6 +192,6 @@ struct RecipesView: View {
         }
         .listStyle(.plain)
         .appScrollScreenStyle()
-        .padding(.bottom, 88)
+        .appTabBarSafePadding()
     }
 }

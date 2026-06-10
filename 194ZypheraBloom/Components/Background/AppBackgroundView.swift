@@ -69,4 +69,43 @@ extension View {
         scrollContentBackground(.hidden)
             .background(Color.clear)
     }
+
+    func appReadableWidth() -> some View {
+        modifier(AppReadableWidthModifier())
+    }
+
+    func appTabBarSafePadding() -> some View {
+        modifier(AppTabBarSafePaddingModifier())
+    }
+}
+
+enum AppLayoutMetrics {
+    static let readableMaxWidth: CGFloat = 720
+    static let tabBarClearance: CGFloat = 100
+    static let fabSize: CGFloat = 58
+}
+
+struct AppReadableWidthModifier: ViewModifier {
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
+    func body(content: Content) -> some View {
+        if horizontalSizeClass == .regular {
+            HStack(spacing: 0) {
+                Spacer(minLength: 0)
+                content
+                    .frame(maxWidth: AppLayoutMetrics.readableMaxWidth)
+                Spacer(minLength: 0)
+            }
+        } else {
+            content
+        }
+    }
+}
+
+struct AppTabBarSafePaddingModifier: ViewModifier {
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
+    func body(content: Content) -> some View {
+        content.padding(.bottom, horizontalSizeClass == .regular ? 24 : AppLayoutMetrics.tabBarClearance)
+    }
 }

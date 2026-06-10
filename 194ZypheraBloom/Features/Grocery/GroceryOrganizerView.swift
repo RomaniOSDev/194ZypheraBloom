@@ -10,18 +10,20 @@ struct GroceryOrganizerView: View {
             ZStack {
                 AppBackgroundView()
                 ZStack(alignment: .bottomTrailing) {
-                    if viewModel.isEmpty {
-                        emptyState
-                    } else {
+                    if !viewModel.isEmpty {
                         groceryList
+                    } else {
+                        emptyState
                     }
 
-                    FloatingActionButton(icon: "plus") {
-                        FeedbackManager.lightTap()
-                        viewModel.showAddSheet = true
+                    if !viewModel.isEmpty {
+                        FloatingActionButton(icon: "plus") {
+                            FeedbackManager.lightTap()
+                            viewModel.showAddSheet = true
+                        }
+                        .padding(.trailing, 20)
+                        .padding(.bottom, 12)
                     }
-                    .padding(.trailing, 20)
-                    .padding(.bottom, 20)
 
                     SuccessCheckmarkOverlay(isVisible: $viewModel.showSuccessCheck)
                 }
@@ -88,7 +90,8 @@ struct GroceryOrganizerView: View {
                 }
                 templatesQuickAdd
             }
-            .padding(.top, 20)
+            .padding(.top, 16)
+            .padding(.bottom, AppLayoutMetrics.tabBarClearance)
         }
         .appScrollScreenStyle()
     }
@@ -174,7 +177,7 @@ struct GroceryOrganizerView: View {
         }
         .listStyle(.plain)
         .appScrollScreenStyle()
-        .padding(.bottom, 72)
+        .appTabBarSafePadding()
     }
 }
 

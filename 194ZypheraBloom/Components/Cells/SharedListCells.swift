@@ -217,54 +217,30 @@ struct CookingLogCell: View {
 
 struct KitchenSegmentBar<T: Hashable & CaseIterable & RawRepresentable>: View where T.RawValue == String, T.AllCases: RandomAccessCollection {
     @Binding var selection: T
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
-                ForEach(Array(T.allCases), id: \.self) { item in
-                    Button {
-                        FeedbackManager.lightTap()
-                        withAnimation(.easeInOut(duration: 0.25)) {
-                            selection = item
-                        }
-                    } label: {
-                        Text(item.rawValue)
-                            .font(.caption.bold())
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.7)
-                            .foregroundStyle(selection == item ? Color("AppTextPrimary") : Color("AppTextSecondary"))
-                            .padding(.horizontal, 14)
-                            .padding(.vertical, 10)
-                            .background(
-                                Group {
-                                    if selection == item {
-                                        ZStack {
-                                            AppDepthStyle.accentGradient
-                                            LinearGradient(
-                                                colors: [Color("AppTextPrimary").opacity(0.16), Color.clear],
-                                                startPoint: .top,
-                                                endPoint: .center
-                                            )
-                                        }
-                                    } else {
-                                        ZStack {
-                                            AppDepthStyle.surfaceGradient
-                                            AppDepthStyle.topSheen(highlighted: false)
-                                        }
-                                    }
-                                }
-                            )
-                            .clipShape(Capsule())
-                            .overlay(
-                                Capsule()
-                                    .stroke(Color("AppPrimary").opacity(selection == item ? 0 : 0.22), lineWidth: 1)
-                            )
+        Group {
+            if horizontalSizeClass == .regular {
+                HStack(spacing: 10) {
+                    ForEach(Array(T.allCases), id: \.self) { item in
+                        segmentButton(item)
+                            .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.plain)
+                }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 10)
+            } else {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(Array(T.allCases), id: \.self) { item in
+                            segmentButton(item)
+                        }
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 10)
                 }
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 10)
         }
         .background(
             LinearGradient(
@@ -278,5 +254,48 @@ struct KitchenSegmentBar<T: Hashable & CaseIterable & RawRepresentable>: View wh
                 .fill(Color("AppPrimary").opacity(0.12))
                 .frame(height: 1)
         }
+    }
+
+    private func segmentButton(_ item: T) -> some View {
+        Button {
+            FeedbackManager.lightTap()
+            withAnimation(.easeInOut(duration: 0.25)) {
+                selection = item
+            }
+        } label: {
+            Text(item.rawValue)
+                .font(.caption.bold())
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .foregroundStyle(selection == item ? Color("AppTextPrimary") : Color("AppTextSecondary"))
+                .padding(.horizontal, 14)
+                .padding(.vertical, 10)
+                .frame(maxWidth: .infinity)
+                .background(
+                    Group {
+                        if selection == item {
+                            ZStack {
+                                AppDepthStyle.accentGradient
+                                LinearGradient(
+                                    colors: [Color("AppTextPrimary").opacity(0.16), Color.clear],
+                                    startPoint: .top,
+                                    endPoint: .center
+                                )
+                            }
+                        } else {
+                            ZStack {
+                                AppDepthStyle.surfaceGradient
+                                AppDepthStyle.topSheen(highlighted: false)
+                            }
+                        }
+                    }
+                )
+                .clipShape(Capsule())
+                .overlay(
+                    Capsule()
+                        .stroke(Color("AppPrimary").opacity(selection == item ? 0 : 0.22), lineWidth: 1)
+                )
+        }
+        .buttonStyle(.plain)
     }
 }
