@@ -83,6 +83,8 @@ enum AppLayoutMetrics {
     static let readableMaxWidth: CGFloat = 720
     static let tabBarClearance: CGFloat = 100
     static let fabSize: CGFloat = 58
+    static let iPadHorizontalPadding: CGFloat = 48
+    static let iPadOnboardingHeroHeight: CGFloat = 340
 }
 
 struct AppReadableWidthModifier: ViewModifier {
@@ -90,12 +92,9 @@ struct AppReadableWidthModifier: ViewModifier {
 
     func body(content: Content) -> some View {
         if horizontalSizeClass == .regular {
-            HStack(spacing: 0) {
-                Spacer(minLength: 0)
-                content
-                    .frame(maxWidth: AppLayoutMetrics.readableMaxWidth)
-                Spacer(minLength: 0)
-            }
+            content
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .padding(.horizontal, AppLayoutMetrics.iPadHorizontalPadding)
         } else {
             content
         }

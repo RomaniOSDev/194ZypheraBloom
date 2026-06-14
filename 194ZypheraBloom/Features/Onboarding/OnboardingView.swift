@@ -2,6 +2,7 @@ import SwiftUI
 
 struct OnboardingView: View {
     @EnvironmentObject private var store: AppStorage
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var page = 0
 
     private let pages: [OnboardingPage] = [
@@ -28,14 +29,22 @@ struct OnboardingView: View {
         )
     ]
 
+    private var isRegularWidth: Bool {
+        horizontalSizeClass == .regular
+    }
+
+    private var horizontalPadding: CGFloat {
+        isRegularWidth ? AppLayoutMetrics.iPadHorizontalPadding : 24
+    }
+
     var body: some View {
         ZStack {
             AppBackgroundView()
 
             VStack(spacing: 0) {
                 onboardingProgressBar
-                    .padding(.horizontal, 24)
-                    .padding(.top, 20)
+                    .padding(.horizontal, horizontalPadding)
+                    .padding(.top, isRegularWidth ? 28 : 20)
 
                 TabView(selection: $page) {
                     ForEach(Array(pages.enumerated()), id: \.offset) { index, item in
@@ -46,32 +55,39 @@ struct OnboardingView: View {
                 .tabViewStyle(.page(indexDisplayMode: .never))
                 .animation(.easeInOut(duration: 0.3), value: page)
 
-                VStack(spacing: 20) {
-                    OnboardingPageIndicator(count: pages.count, current: page)
+                onboardingFooter
+                    .padding(.horizontal, horizontalPadding)
+                    .padding(.bottom, isRegularWidth ? 48 : 40)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .preferredColorScheme(.dark)
+    }
 
-                    Button(action: advance) {
-                        Label(
-                            page < pages.count - 1 ? "Continue" : "Get Started",
-                            systemImage: page < pages.count - 1 ? "arrow.right" : "checkmark"
-                        )
-                        .frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(PrimaryButtonStyle())
+    private var onboardingFooter: some View {
+        VStack(spacing: 20) {
+            OnboardingPageIndicator(count: pages.count, current: page)
 
-                    if page < pages.count - 1 {
-                        Button("Skip for now") {
-                            FeedbackManager.lightTap()
-                            finishOnboarding()
-                        }
-                        .font(.subheadline.bold())
-                        .foregroundStyle(Color("AppTextSecondary"))
-                    }
+            Button(action: advance) {
+                Label(
+                    page < pages.count - 1 ? "Continue" : "Get Started",
+                    systemImage: page < pages.count - 1 ? "arrow.right" : "checkmark"
+                )
+                .frame(maxWidth: isRegularWidth ? 420 : .infinity)
+            }
+            .buttonStyle(PrimaryButtonStyle())
+            .frame(maxWidth: .infinity)
+
+            if page < pages.count - 1 {
+                Button("Skip for now") {
+                    FeedbackManager.lightTap()
+                    finishOnboarding()
                 }
-                .padding(.horizontal, 24)
-                .padding(.bottom, 40)
+                .font(.subheadline.bold())
+                .foregroundStyle(Color("AppTextSecondary"))
             }
         }
-        .preferredColorScheme(.dark)
     }
 
     private var onboardingProgressBar: some View {
@@ -95,56 +111,92 @@ struct OnboardingView: View {
         CGFloat(page + 1) / CGFloat(pages.count)
     }
 
+    @ViewBuilder
     private func onboardingPage(_ item: OnboardingPage, step: Int) -> some View {
-        VStack(spacing: 28) {
-            Spacer(minLength: 12)
-
-            OnboardingHeroPanel(
-                imageName: item.imageName,
-                icon: item.icon,
-                badge: item.badge
-            )
-
-            VStack(alignment: .leading, spacing: 16) {
-                HStack(spacing: 10) {
-                    RoundedRectangle(cornerRadius: 2, style: .continuous)
-                        .fill(AppDepthStyle.accentGradient)
-                        .frame(width: 4, height: 22)
-
-                    Text("Step \(step) of \(pages.count)")
-                        .font(.caption.bold())
-                        .foregroundStyle(Color("AppAccent"))
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 5)
-                        .background(Color("AppPrimary").opacity(0.18))
-                        .clipShape(Capsule())
-                        .overlay(
-                            Capsule()
-                                .stroke(Color("AppPrimary").opacity(0.28), lineWidth: 1)
-                        )
-
-                    Spacer()
-                }
-
-                Text(item.headline)
-                    .font(.title.bold())
-                    .foregroundStyle(Color("AppTextPrimary"))
-                    .fixedSize(horizontal: false, vertical: true)
-
-                Text(item.description)
-                    .font(.body)
-                    .foregroundStyle(Color("AppTextSecondary"))
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .appCard(highlighted: true, padding: 20, elevation: .raised)
-
-            onboardingFeatureRow(for: step)
-
-            Spacer(minLength: 12)
+        if isRegularWidth {
+            ipadOnboardingPage(item, step: step)
+        } else {
+            phoneOnboardingPage(item, step: step)
         }
-        .padding(.horizontal, 24)
-        .padding(.top, 8)
+    }
+
+    private func phoneOnboardingPage(_ item: OnboardingPage, step: Int) -> some View {
+        ScrollView(showsIndicators: false) {
+            VStack(spacing: 28) {
+                OnboardingHeroPanel(
+                    imageName: item.imageName,
+                    icon: item.icon,
+                    badge: item.badge
+                )
+
+                onboardingTextCard(item: item, step: step)
+                onboardingFeatureRow(for: step)
+            }
+            .padding(.horizontal, horizontalPadding)
+            .padding(.top, 8)
+            .padding(.bottom, 16)
+        }
+    }
+
+    private func ipadOnboardingPage(_ item: OnboardingPage, step: Int) -> some View {
+        ScrollView(showsIndicators: false) {
+            VStack(spacing: 28) {
+                HStack(alignment: .top, spacing: 32) {
+                    OnboardingHeroPanel(
+                        imageName: item.imageName,
+                        icon: item.icon,
+                        badge: item.badge,
+                        heroHeight: AppLayoutMetrics.iPadOnboardingHeroHeight
+                    )
+                    .frame(maxWidth: .infinity)
+
+                    VStack(alignment: .leading, spacing: 20) {
+                        onboardingTextCard(item: item, step: step)
+                        onboardingFeatureRow(for: step)
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+            }
+            .padding(.horizontal, horizontalPadding)
+            .padding(.top, 12)
+            .padding(.bottom, 16)
+        }
+    }
+
+    private func onboardingTextCard(item: OnboardingPage, step: Int) -> some View {
+        VStack(alignment: .leading, spacing: 16) {
+            HStack(spacing: 10) {
+                RoundedRectangle(cornerRadius: 2, style: .continuous)
+                    .fill(AppDepthStyle.accentGradient)
+                    .frame(width: 4, height: 22)
+
+                Text("Step \(step) of \(pages.count)")
+                    .font(.caption.bold())
+                    .foregroundStyle(Color("AppAccent"))
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 5)
+                    .background(Color("AppPrimary").opacity(0.18))
+                    .clipShape(Capsule())
+                    .overlay(
+                        Capsule()
+                            .stroke(Color("AppPrimary").opacity(0.28), lineWidth: 1)
+                    )
+
+                Spacer()
+            }
+
+            Text(item.headline)
+                .font(isRegularWidth ? .largeTitle.bold() : .title.bold())
+                .foregroundStyle(Color("AppTextPrimary"))
+                .fixedSize(horizontal: false, vertical: true)
+
+            Text(item.description)
+                .font(isRegularWidth ? .title3 : .body)
+                .foregroundStyle(Color("AppTextSecondary"))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .appCard(highlighted: true, padding: isRegularWidth ? 28 : 20, elevation: .raised)
     }
 
     @ViewBuilder
@@ -209,6 +261,7 @@ private struct OnboardingHeroPanel: View {
     let imageName: String
     let icon: String
     let badge: String
+    var heroHeight: CGFloat = 260
     @State private var appeared = false
 
     var body: some View {
@@ -216,7 +269,7 @@ private struct OnboardingHeroPanel: View {
             Image(imageName)
                 .resizable()
                 .scaledToFill()
-                .frame(height: 260)
+                .frame(height: heroHeight)
                 .clipped()
 
             LinearGradient(
@@ -263,7 +316,8 @@ private struct OnboardingHeroPanel: View {
             }
             .padding(20)
         }
-        .frame(height: 260)
+        .frame(maxWidth: .infinity)
+        .frame(height: heroHeight)
         .appHeroFrame(cornerRadius: 24, highlighted: true)
         .scaleEffect(appeared ? 1 : 0.94)
         .opacity(appeared ? 1 : 0.7)

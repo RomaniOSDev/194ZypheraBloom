@@ -84,7 +84,6 @@ struct MainTabView: View {
                 AppBackgroundView()
                 tabContent(for: selectedTab)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .appReadableWidth()
             }
         }
     }

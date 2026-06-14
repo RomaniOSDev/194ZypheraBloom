@@ -18,6 +18,7 @@ struct ContentView: View {
                 OnboardingView()
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .environmentObject(store)
         .preferredColorScheme(.dark)
         .onAppear {
