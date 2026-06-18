@@ -7,25 +7,28 @@ struct OnboardingView: View {
 
     private let pages: [OnboardingPage] = [
         OnboardingPage(
-            headline: "Discover Recipes",
-            description: "Save favorites, filter by tags, and cook with step-by-step mode.",
-            imageName: "WidgetRecipes",
-            icon: "book.fill",
-            badge: "Recipes"
+            headline: "Grow Your Weekly Bloom",
+            description: "A personal rhythm score that rewards meal planning, grocery progress, cooking sessions, and consistency.",
+            style: .weeklyBloom,
+            icon: "leaf.circle.fill",
+            badge: "Bloom Score",
+            subtitle: "Track momentum, not perfection"
         ),
         OnboardingPage(
-            headline: "Plan Your Meals",
-            description: "Build a weekly meal plan and generate your grocery list in one tap.",
-            imageName: "WidgetMealPlan",
-            icon: "calendar",
-            badge: "Meal Plan"
+            headline: "Cook From Weeknight Picks",
+            description: "Import curated plant-forward recipes designed for busy evenings under 30 minutes.",
+            style: .weeknightPicks,
+            icon: "fork.knife.circle.fill",
+            badge: "Weeknight Picks",
+            subtitle: "Original recipes, ready to import"
         ),
         OnboardingPage(
-            headline: "Start Cooking Today",
-            description: "Track timers, pantry items, and every dish you finish in the kitchen.",
-            imageName: "HomeHero",
-            icon: "flame.fill",
-            badge: "Kitchen"
+            headline: "Prep Windows & Smart Swaps",
+            description: "See when to start cooking and get ingredient swap ideas tailored to each recipe.",
+            style: .prepAndSwaps,
+            icon: "arrow.triangle.swap",
+            badge: "Prep Guide",
+            subtitle: "Less stress before dinner"
         )
     ]
 
@@ -71,7 +74,7 @@ struct OnboardingView: View {
 
             Button(action: advance) {
                 Label(
-                    page < pages.count - 1 ? "Continue" : "Get Started",
+                    page < pages.count - 1 ? "Continue" : "Start My Bloom",
                     systemImage: page < pages.count - 1 ? "arrow.right" : "checkmark"
                 )
                 .frame(maxWidth: isRegularWidth ? 420 : .infinity)
@@ -124,9 +127,10 @@ struct OnboardingView: View {
         ScrollView(showsIndicators: false) {
             VStack(spacing: 28) {
                 OnboardingHeroPanel(
-                    imageName: item.imageName,
+                    style: item.style,
                     icon: item.icon,
-                    badge: item.badge
+                    badge: item.badge,
+                    subtitle: item.subtitle
                 )
 
                 onboardingTextCard(item: item, step: step)
@@ -143,9 +147,10 @@ struct OnboardingView: View {
             VStack(spacing: 28) {
                 HStack(alignment: .top, spacing: 32) {
                     OnboardingHeroPanel(
-                        imageName: item.imageName,
+                        style: item.style,
                         icon: item.icon,
                         badge: item.badge,
+                        subtitle: item.subtitle,
                         heroHeight: AppLayoutMetrics.iPadOnboardingHeroHeight
                     )
                     .frame(maxWidth: .infinity)
@@ -212,21 +217,21 @@ struct OnboardingView: View {
         switch step {
         case 1:
             return [
-                ("heart.fill", "Favorites"),
-                ("tag.fill", "Tags"),
-                ("flame.fill", "Cook Mode")
+                ("chart.line.uptrend.xyaxis", "Score"),
+                ("calendar", "Weekly"),
+                ("flame.fill", "Streak")
             ]
         case 2:
             return [
-                ("calendar", "Weekly"),
-                ("cart.fill", "Grocery"),
-                ("arrow.triangle.2.circlepath", "Copy Week")
+                ("leaf.fill", "Plant-forward"),
+                ("clock.fill", "Under 30m"),
+                ("square.and.arrow.down", "Import")
             ]
         default:
             return [
-                ("timer", "Timers"),
-                ("archivebox.fill", "Pantry"),
-                ("star.fill", "Badges")
+                ("clock.badge.checkmark", "Prep Window"),
+                ("arrow.triangle.swap", "Swaps"),
+                ("list.bullet", "Steps")
             ]
         }
     }
@@ -252,29 +257,28 @@ struct OnboardingView: View {
 private struct OnboardingPage {
     let headline: String
     let description: String
-    let imageName: String
+    let style: AppIllustrationStyle
     let icon: String
     let badge: String
+    let subtitle: String
 }
 
 private struct OnboardingHeroPanel: View {
-    let imageName: String
+    let style: AppIllustrationStyle
     let icon: String
     let badge: String
+    let subtitle: String
     var heroHeight: CGFloat = 260
     @State private var appeared = false
 
     var body: some View {
         ZStack(alignment: .bottomLeading) {
-            Image(imageName)
-                .resizable()
-                .scaledToFill()
+            AppFeatureIllustration(style: style, cornerRadius: 24)
                 .frame(height: heroHeight)
-                .clipped()
 
             LinearGradient(
                 colors: [
-                    Color("AppPrimary").opacity(0.15),
+                    Color("AppPrimary").opacity(0.12),
                     Color.clear,
                     Color("AppBackground").opacity(0.94)
                 ],
@@ -308,7 +312,7 @@ private struct OnboardingHeroPanel: View {
                         Text(badge)
                             .font(.caption.bold())
                             .foregroundStyle(Color("AppAccent"))
-                        Text("Your kitchen hub")
+                        Text(subtitle)
                             .font(.subheadline.bold())
                             .foregroundStyle(Color("AppTextPrimary"))
                     }

@@ -6,11 +6,8 @@ struct HomeHeroBanner: View {
 
     var body: some View {
         ZStack(alignment: .bottomLeading) {
-            Image("HomeHero")
-                .resizable()
-                .scaledToFill()
+            AppFeatureIllustration(style: .dashboard, cornerRadius: 22)
                 .frame(height: 180)
-                .clipped()
 
             LinearGradient(
                 colors: [Color.clear, Color("AppBackground").opacity(0.92)],
@@ -33,8 +30,79 @@ struct HomeHeroBanner: View {
     }
 }
 
+struct HomeWeeklyBloomWidget: View {
+    let bloom: WeeklyBloomScore
+    let prepWindow: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Weekly Bloom Score")
+                        .font(.headline)
+                        .foregroundStyle(Color("AppTextPrimary"))
+                    Text(bloom.levelTitle)
+                        .font(.caption.bold())
+                        .foregroundStyle(Color("AppAccent"))
+                }
+                Spacer()
+                ZStack {
+                    ProgressRingView(progress: Double(bloom.score) / 100.0, lineWidth: 6)
+                        .frame(width: 54, height: 54)
+                    Text("\(bloom.score)")
+                        .font(.subheadline.bold())
+                        .foregroundStyle(Color("AppTextPrimary"))
+                        .monospacedDigit()
+                }
+            }
+
+            Text(bloom.summary)
+                .font(.caption)
+                .foregroundStyle(Color("AppTextSecondary"))
+                .fixedSize(horizontal: false, vertical: true)
+
+            HStack(spacing: 8) {
+                bloomMetric(title: "Plan", value: bloom.mealPlanProgress)
+                bloomMetric(title: "Shop", value: bloom.groceryProgress)
+                bloomMetric(title: "Cook", value: bloom.cookingProgress)
+                bloomMetric(title: "Streak", value: bloom.streakProgress)
+            }
+
+            HStack(spacing: 8) {
+                Image(systemName: "clock.badge.checkmark")
+                    .foregroundStyle(Color("AppAccent"))
+                Text(prepWindow)
+                    .font(.caption.bold())
+                    .foregroundStyle(Color("AppTextPrimary"))
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 10)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color("AppPrimary").opacity(0.16))
+            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        }
+        .appCard(highlighted: bloom.score >= 50, padding: 16, elevation: .raised)
+    }
+
+    private func bloomMetric(title: String, value: Int) -> some View {
+        VStack(spacing: 4) {
+            Text("+\(value)")
+                .font(.caption.bold())
+                .foregroundStyle(Color("AppTextPrimary"))
+                .monospacedDigit()
+            Text(title)
+                .font(.caption2)
+                .foregroundStyle(Color("AppTextSecondary"))
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 8)
+        .background(Color("AppSurface").opacity(0.55))
+        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+    }
+}
+
 struct HomeQuickWidget: View {
-    let imageName: String
+    let style: AppIllustrationStyle
     let title: String
     let value: String
     let action: () -> Void
@@ -45,11 +113,8 @@ struct HomeQuickWidget: View {
             action()
         }) {
             ZStack(alignment: .bottomLeading) {
-                Image(imageName)
-                    .resizable()
-                    .scaledToFill()
+                AppFeatureIllustration(style: style, cornerRadius: 16)
                     .frame(height: 120)
-                    .clipped()
 
                 LinearGradient(
                     colors: [Color.clear, Color("AppBackground").opacity(0.88)],
@@ -73,12 +138,6 @@ struct HomeQuickWidget: View {
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .stroke(AppDepthStyle.borderGradient(highlighted: false), lineWidth: 1)
             )
-            .overlay(alignment: .top) {
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(AppDepthStyle.topSheen(highlighted: false))
-                    .frame(height: 36)
-                    .allowsHitTesting(false)
-            }
         }
         .buttonStyle(.plain)
     }
@@ -133,7 +192,6 @@ struct HomeTodayMealWidget: View {
     let dayLabel: String
     let mealTitle: String
     let hasPlan: Bool
-    let imageName: String
     let action: () -> Void
 
     var body: some View {
@@ -142,11 +200,8 @@ struct HomeTodayMealWidget: View {
             action()
         }) {
             HStack(spacing: 14) {
-                Image(imageName)
-                    .resizable()
-                    .scaledToFill()
+                AppFeatureIllustration(style: .mealPlan, cornerRadius: 14)
                     .frame(width: 72, height: 72)
-                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
 
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Today's Meal")
@@ -183,11 +238,8 @@ struct HomeGroceryProgressWidget: View {
         }) {
             HStack(spacing: 14) {
                 ZStack(alignment: .bottomTrailing) {
-                    Image("WidgetGrocery")
-                        .resizable()
-                        .scaledToFill()
+                    AppFeatureIllustration(style: .grocery, cornerRadius: 14)
                         .frame(width: 72, height: 72)
-                        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                     if total > 0 {
                         Text("\(remaining)")
                             .font(.caption2.bold())
@@ -225,6 +277,47 @@ struct HomeGroceryProgressWidget: View {
             .appCard(padding: 12, elevation: .raised)
         }
         .buttonStyle(.plain)
+    }
+}
+
+struct WeeknightPicksPanel: View {
+    let picks: [Recipe]
+    let onImport: (Recipe) -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionHeaderBar(title: "Weeknight Picks", trailing: "Curated")
+            Text("Original plant-forward recipes you can import into your cookbook.")
+                .font(.caption)
+                .foregroundStyle(Color("AppTextSecondary"))
+
+            ForEach(picks.prefix(4)) { recipe in
+                HStack(spacing: 12) {
+                    RecipeThumbnailView(title: recipe.title, size: 52)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(recipe.title)
+                            .font(.subheadline.bold())
+                            .foregroundStyle(Color("AppTextPrimary"))
+                            .lineLimit(1)
+                        Text("\(recipe.cookTimeMinutes) min · \(recipe.tags.map(\.rawValue).joined(separator: ", "))")
+                            .font(.caption2)
+                            .foregroundStyle(Color("AppTextSecondary"))
+                            .lineLimit(1)
+                    }
+                    Spacer()
+                    Button("Add") {
+                        onImport(recipe)
+                    }
+                    .font(.caption.bold())
+                    .foregroundStyle(Color("AppAccent"))
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 8)
+                    .background(Color("AppPrimary").opacity(0.22))
+                    .clipShape(Capsule())
+                }
+                .appCard(padding: 12)
+            }
+        }
     }
 }
 
@@ -289,26 +382,8 @@ struct HomeRecentRecipeWidget: View {
                                 onSelect(recipe)
                             } label: {
                                 VStack(alignment: .leading, spacing: 8) {
-                                    Image("WidgetRecipes")
-                                        .resizable()
-                                        .scaledToFill()
+                                    RecipeThumbnailView(title: recipe.title, size: 88)
                                         .frame(width: 140, height: 88)
-                                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                                        .overlay(alignment: .bottomLeading) {
-                                            Text(recipe.title)
-                                                .font(.caption.bold())
-                                                .foregroundStyle(Color("AppTextPrimary"))
-                                                .lineLimit(2)
-                                                .padding(8)
-                                                .frame(maxWidth: .infinity, alignment: .leading)
-                                                .background(
-                                                    LinearGradient(
-                                                        colors: [Color.clear, Color("AppBackground").opacity(0.9)],
-                                                        startPoint: .top,
-                                                        endPoint: .bottom
-                                                    )
-                                                )
-                                        }
                                     Label("\(recipe.cookTimeMinutes) min", systemImage: "clock")
                                         .font(.caption2)
                                         .foregroundStyle(Color("AppTextSecondary"))

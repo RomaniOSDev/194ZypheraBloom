@@ -132,13 +132,23 @@ struct RecipesView: View {
 
     private var emptyState: some View {
         ScrollView {
-            EmptyStatePanel(
-                icon: "fork.knife",
-                title: "Your recipe book is empty",
-                message: "Start your culinary journey by adding recipes you love!",
-                actionTitle: "Add New Recipe"
-            ) {
-                viewModel.showAddSheet = true
+            VStack(spacing: 20) {
+                if !store.availableStarterRecipes.isEmpty {
+                    WeeknightPicksPanel(picks: store.availableStarterRecipes) { recipe in
+                        store.importStarterRecipe(recipe)
+                    }
+                    .padding(.horizontal, 16)
+                }
+
+                EmptyStatePanel(
+                    icon: "fork.knife",
+                    title: "Build your weeknight cookbook",
+                    message: "Import curated picks or add your own recipes to start cooking.",
+                    actionTitle: "Add New Recipe"
+                ) {
+                    viewModel.showAddSheet = true
+                }
+                .padding(.horizontal, 16)
             }
             .padding(.top, 16)
             .padding(.bottom, AppLayoutMetrics.tabBarClearance)

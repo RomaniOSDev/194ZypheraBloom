@@ -375,6 +375,32 @@ final class AppStorage: ObservableObject {
         recipes[index] = recipe
     }
 
+    func importStarterRecipe(_ starter: Recipe) {
+        guard !recipes.contains(where: { $0.id == starter.id }) else { return }
+        recipes.insert(starter, at: 0)
+        recordMeaningfulActivity()
+        FeedbackManager.success()
+    }
+
+    var availableStarterRecipes: [Recipe] {
+        StarterRecipeCatalog.weeknightPicks.filter { starter in
+            !recipes.contains(where: { $0.id == starter.id })
+        }
+    }
+
+    var weeklyBloomScore: WeeklyBloomScore {
+        WeeklyBloomScore.calculate(from: self)
+    }
+
+    func todayPlannedRecipe() -> Recipe? {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "EEEE"
+        let today = formatter.string(from: Date())
+        guard let day = mealPlanDays.first(where: { $0.dayLabel == today }),
+              let recipeID = day.recipeID else { return nil }
+        return recipes.first { $0.id == recipeID }
+    }
+
     func duplicateRecipe(_ recipe: Recipe) {
         let copy = Recipe(
             title: "Copy of \(recipe.title)",

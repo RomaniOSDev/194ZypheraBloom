@@ -4,6 +4,7 @@ enum RecipeTag: String, Codable, CaseIterable, Identifiable {
     case breakfast = "Breakfast"
     case vegan = "Vegan"
     case glutenFree = "Gluten-Free"
+    case weeknight = "Weeknight"
 
     var id: String { rawValue }
 
@@ -12,6 +13,7 @@ enum RecipeTag: String, Codable, CaseIterable, Identifiable {
         case .breakfast: return "sunrise.fill"
         case .vegan: return "leaf.fill"
         case .glutenFree: return "checkmark.seal.fill"
+        case .weeknight: return "moon.stars.fill"
         }
     }
 }
@@ -31,6 +33,7 @@ enum RecipeFilterChip: String, CaseIterable, Identifiable {
     case breakfast = "Breakfast"
     case vegan = "Vegan"
     case glutenFree = "Gluten-Free"
+    case weeknight = "Weeknight"
 
     var id: String { rawValue }
 }

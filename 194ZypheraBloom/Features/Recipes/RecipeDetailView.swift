@@ -148,6 +148,36 @@ struct RecipeDetailView: View {
                 }
                 .appCard(padding: 14, elevation: .raised)
 
+                let swaps = IngredientSwapAdvisor.suggestions(for: recipe)
+                if !swaps.isEmpty {
+                    VStack(alignment: .leading, spacing: 10) {
+                        SectionHeaderBar(title: "Ingredient Swaps")
+                        ForEach(swaps) { suggestion in
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text(suggestion.original)
+                                    .font(.caption.bold())
+                                    .foregroundStyle(Color("AppTextSecondary"))
+                                Text(suggestion.swap)
+                                    .font(.subheadline.bold())
+                                    .foregroundStyle(Color("AppTextPrimary"))
+                                Text(suggestion.reason)
+                                    .font(.caption)
+                                    .foregroundStyle(Color("AppTextSecondary"))
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .appCard(padding: 12)
+                        }
+                    }
+                }
+
+                VStack(alignment: .leading, spacing: 8) {
+                    SectionHeaderBar(title: "Prep Window")
+                    Text(WeeklyBloomScore.prepWindowLabel(for: recipe))
+                        .font(.subheadline.bold())
+                        .foregroundStyle(Color("AppTextPrimary"))
+                }
+                .appCard(padding: 14, elevation: .raised)
+
                 if !recipe.notes.isEmpty {
                     VStack(alignment: .leading, spacing: 8) {
                         SectionHeaderBar(title: "Notes")

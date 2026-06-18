@@ -14,6 +14,17 @@ struct HomeView: View {
                         subtitle: heroSubtitle
                     )
 
+                    HomeWeeklyBloomWidget(
+                        bloom: store.weeklyBloomScore,
+                        prepWindow: WeeklyBloomScore.prepWindowLabel(for: store.todayPlannedRecipe())
+                    )
+
+                    if !store.availableStarterRecipes.isEmpty {
+                        WeeknightPicksPanel(picks: store.availableStarterRecipes) { recipe in
+                            store.importStarterRecipe(recipe)
+                        }
+                    }
+
                     StatsSummaryCard(metrics: [
                         (value: "\(store.recipes.count)", label: "Recipes", icon: "book.fill"),
                         (value: "\(store.streakDays)", label: "Streak", icon: "flame.fill"),
@@ -27,19 +38,19 @@ struct HomeView: View {
 
                     LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
                         HomeQuickWidget(
-                            imageName: "WidgetRecipes",
+                            style: .recipes,
                             title: "Recipes",
                             value: "\(store.recipes.count) saved"
                         ) { selectedTab = .recipes }
 
                         HomeQuickWidget(
-                            imageName: "WidgetMealPlan",
+                            style: .mealPlan,
                             title: "Meal Plan",
                             value: "\(plannedDaysCount) days set"
                         ) { selectedTab = .kitchen }
 
                         HomeQuickWidget(
-                            imageName: "WidgetGrocery",
+                            style: .grocery,
                             title: "Grocery",
                             value: store.groceryItems.isEmpty ? "Empty list" : "\(store.remainingGroceryCount) left"
                         ) { selectedTab = .kitchen }
@@ -52,8 +63,7 @@ struct HomeView: View {
                     HomeTodayMealWidget(
                         dayLabel: todayMealDay?.dayLabel ?? weekdayName,
                         mealTitle: todayMealTitle,
-                        hasPlan: todayMealDay?.recipeID != nil || !(todayMealDay?.mealName.isEmpty ?? true),
-                        imageName: "WidgetMealPlan"
+                        hasPlan: todayMealDay?.recipeID != nil || !(todayMealDay?.mealName.isEmpty ?? true)
                     ) { selectedTab = .kitchen }
 
                     HomeGroceryProgressWidget(
@@ -110,13 +120,17 @@ struct HomeView: View {
     }
 
     private var heroSubtitle: String {
+        let bloom = store.weeklyBloomScore
+        if bloom.score >= 75 {
+            return "Your weekly bloom is thriving at \(bloom.score) points."
+        }
         if store.recipes.isEmpty {
-            return "Start by adding a recipe you love."
+            return "Import a weeknight pick to begin your bloom."
         }
         if store.remainingGroceryCount > 0 {
             return "You have \(store.remainingGroceryCount) grocery items waiting."
         }
-        return "Your kitchen dashboard is ready."
+        return "Plan tonight's meal to grow your bloom score."
     }
 
     private var weekdayName: String {

@@ -40,6 +40,8 @@ final class RecipesViewModel: ObservableObject {
             list = list.filter { $0.tags.contains(.vegan) }
         case .glutenFree:
             list = list.filter { $0.tags.contains(.glutenFree) }
+        case .weeknight:
+            list = list.filter { $0.tags.contains(.weeknight) }
         }
 
         let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()

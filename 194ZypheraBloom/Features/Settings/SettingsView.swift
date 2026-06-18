@@ -19,6 +19,11 @@ struct SettingsView: View {
                         (value: "\(store.streakDays)", label: "Streak", icon: "flame.fill")
                     ])
 
+                    HomeWeeklyBloomWidget(
+                        bloom: store.weeklyBloomScore,
+                        prepWindow: WeeklyBloomScore.prepWindowLabel(for: store.todayPlannedRecipe())
+                    )
+
                     SectionHeaderBar(title: "App")
 
                     Button {
