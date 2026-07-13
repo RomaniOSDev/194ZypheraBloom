@@ -14,15 +14,45 @@ struct SettingsView: View {
             ScrollView {
                 VStack(spacing: 16) {
                     StatsSummaryCard(metrics: [
-                        (value: "\(store.totalSessionsCompleted)", label: "Entries", icon: "square.and.pencil"),
-                        (value: "\(store.totalMinutesUsed)", label: "Minutes", icon: "clock.fill"),
-                        (value: "\(store.streakDays)", label: "Streak", icon: "flame.fill")
+                        (value: "\(store.recipes.count)", label: "Dinners", icon: "fork.knife"),
+                        (value: "\(store.streakDays)", label: "Streak", icon: "flame.fill"),
+                        (value: "\(store.cookingLog.count)", label: "Cooked", icon: "checkmark.seal.fill")
                     ])
 
                     HomeWeeklyBloomWidget(
                         bloom: store.weeklyBloomScore,
-                        prepWindow: WeeklyBloomScore.prepWindowLabel(for: store.todayPlannedRecipe())
+                        prepWindow: WeeklyBloomScore.prepWindowLabel(for: store.tonightRecipe())
                     )
+
+                    SectionHeaderBar(title: "Tools")
+
+                    NavigationLink {
+                        DishTimerView()
+                    } label: {
+                        SettingsListCell(icon: "timer", title: "Prep Timers")
+                    }
+                    .buttonStyle(.plain)
+
+                    NavigationLink {
+                        PantryView()
+                    } label: {
+                        SettingsListCell(icon: "archivebox.fill", title: "Pantry Staples")
+                    }
+                    .buttonStyle(.plain)
+
+                    NavigationLink {
+                        CookingLogView()
+                    } label: {
+                        SettingsListCell(icon: "book.closed.fill", title: "Cook History")
+                    }
+                    .buttonStyle(.plain)
+
+                    NavigationLink {
+                        AchievementsView()
+                    } label: {
+                        SettingsListCell(icon: "star.circle.fill", title: "Milestones")
+                    }
+                    .buttonStyle(.plain)
 
                     SectionHeaderBar(title: "App")
 
@@ -52,14 +82,7 @@ struct SettingsView: View {
                     }
                     .buttonStyle(.plain)
 
-                    SectionHeaderBar(title: "Preferences")
-
-                    NavigationLink {
-                        CookingLogView()
-                    } label: {
-                        SettingsListCell(icon: "book.closed.fill", title: "Cooking Log")
-                    }
-                    .buttonStyle(.plain)
+                    SectionHeaderBar(title: "Data")
 
                     Button {
                         FeedbackManager.lightTap()
@@ -82,14 +105,14 @@ struct SettingsView: View {
             .background {
                 AppBackgroundView()
             }
-            .navigationTitle("Settings")
+            .navigationTitle("More")
             .navigationBarTitleDisplayMode(.large)
             .appNavigationChrome()
             .alert("Reset All Data?", isPresented: $showResetAlert) {
                 Button("Cancel", role: .cancel) { FeedbackManager.lightTap() }
                 Button("Reset", role: .destructive) { resetData() }
             } message: {
-                Text("This will permanently delete all recipes, lists, timers, and progress.")
+                Text("This will permanently delete dinners, shop lists, timers, and progress.")
             }
         }
     }

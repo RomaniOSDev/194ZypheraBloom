@@ -155,7 +155,8 @@ final class AppStorage: ObservableObject {
         streakDays = defaults.integer(forKey: Keys.streakDays)
         lastActivityDate = defaults.object(forKey: Keys.lastActivityDate) as? Date
         achievementsUnlocked = Self.loadDictionary(key: Keys.achievementsUnlocked, defaults: defaults)
-        recipes = Self.load([Recipe].self, key: Keys.recipes, defaults: defaults) ?? []
+        let loadedRecipes = Self.load([Recipe].self, key: Keys.recipes, defaults: defaults) ?? []
+        recipes = loadedRecipes.isEmpty ? StarterRecipeCatalog.weeknightPicks : loadedRecipes
         favoriteRecipeIDs = Self.load([String].self, key: Keys.favoriteRecipeIDs, defaults: defaults) ?? []
         recipesViewed = defaults.integer(forKey: Keys.recipesViewed)
         let viewed: [String] = Self.load([String].self, key: Keys.viewedRecipeIDs, defaults: defaults) ?? []
@@ -375,17 +376,33 @@ final class AppStorage: ObservableObject {
         recipes[index] = recipe
     }
 
-    func importStarterRecipe(_ starter: Recipe) {
-        guard !recipes.contains(where: { $0.id == starter.id }) else { return }
-        recipes.insert(starter, at: 0)
+    func tonightRecipe() -> Recipe? {
+        todayPlannedRecipe()
+    }
+
+    func setTonightDinner(_ recipe: Recipe) {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "EEEE"
+        let today = formatter.string(from: Date())
+        guard let index = mealPlanDays.firstIndex(where: { $0.dayLabel == today }) else { return }
+        mealPlanDays[index].recipeID = recipe.id
+        mealPlanDays[index].mealName = recipe.title
+        if !recipes.contains(where: { $0.id == recipe.id }) {
+            recipes.insert(recipe, at: 0)
+        }
         recordMeaningfulActivity()
         FeedbackManager.success()
     }
 
-    var availableStarterRecipes: [Recipe] {
-        StarterRecipeCatalog.weeknightPicks.filter { starter in
-            !recipes.contains(where: { $0.id == starter.id })
-        }
+    func startPrepTimer(for recipe: Recipe) {
+        let seconds = max(5, recipe.cookTimeMinutes) * 60
+        var timer = DishTimerItem(dishName: "Prep · \(recipe.title)", durationSeconds: seconds)
+        timer.isRunning = true
+        timer.isPaused = false
+        timer.startedAt = Date()
+        activeTimers.insert(timer, at: 0)
+        recordMeaningfulActivity(minutesAdded: 0)
+        FeedbackManager.success()
     }
 
     var weeklyBloomScore: WeeklyBloomScore {
@@ -399,6 +416,20 @@ final class AppStorage: ObservableObject {
         guard let day = mealPlanDays.first(where: { $0.dayLabel == today }),
               let recipeID = day.recipeID else { return nil }
         return recipes.first { $0.id == recipeID }
+            ?? StarterRecipeCatalog.recipe(withID: recipeID)
+    }
+
+    func importStarterRecipe(_ starter: Recipe) {
+        guard !recipes.contains(where: { $0.id == starter.id }) else { return }
+        recipes.insert(starter, at: 0)
+        recordMeaningfulActivity()
+        FeedbackManager.success()
+    }
+
+    var availableStarterRecipes: [Recipe] {
+        StarterRecipeCatalog.weeknightPicks.filter { starter in
+            !recipes.contains(where: { $0.id == starter.id })
+        }
     }
 
     func duplicateRecipe(_ recipe: Recipe) {
@@ -445,7 +476,8 @@ final class AppStorage: ObservableObject {
         streakDays = defaults.integer(forKey: Keys.streakDays)
         lastActivityDate = defaults.object(forKey: Keys.lastActivityDate) as? Date
         achievementsUnlocked = Self.loadDictionary(key: Keys.achievementsUnlocked, defaults: defaults)
-        recipes = Self.load([Recipe].self, key: Keys.recipes, defaults: defaults) ?? []
+        let loadedRecipes = Self.load([Recipe].self, key: Keys.recipes, defaults: defaults) ?? []
+        recipes = loadedRecipes.isEmpty ? StarterRecipeCatalog.weeknightPicks : loadedRecipes
         favoriteRecipeIDs = Self.load([String].self, key: Keys.favoriteRecipeIDs, defaults: defaults) ?? []
         recipesViewed = defaults.integer(forKey: Keys.recipesViewed)
         let viewed: [String] = Self.load([String].self, key: Keys.viewedRecipeIDs, defaults: defaults) ?? []

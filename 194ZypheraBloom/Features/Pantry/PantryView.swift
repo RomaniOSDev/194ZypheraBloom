@@ -50,6 +50,9 @@ struct PantryView: View {
             }
         }
         .overlay { SuccessCheckmarkOverlay(isVisible: $showSuccessCheck) }
+        .navigationTitle("Pantry Staples")
+        .navigationBarTitleDisplayMode(.inline)
+        .appNavigationChrome()
     }
 
     private func addItem() {

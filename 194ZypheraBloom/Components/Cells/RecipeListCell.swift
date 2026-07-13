@@ -5,7 +5,7 @@ struct RecipeListCell: View {
 
     var body: some View {
         HStack(spacing: 14) {
-            RecipeThumbnailView(title: recipe.title, size: 76)
+            RecipeThumbnailView(title: recipe.title, size: 76, recipeID: recipe.id)
 
             VStack(alignment: .leading, spacing: 8) {
                 Text(recipe.title)
@@ -56,37 +56,51 @@ struct RecipeListCell: View {
 struct RecipeThumbnailView: View {
     let title: String
     var size: CGFloat = 72
+    var recipeID: String? = nil
+
+    private var imageName: String {
+        if let recipeID {
+            return RecipeVisualCatalog.imageName(for: recipeID)
+        }
+        return RecipeVisualCatalog.imageName(forTitle: title)
+    }
 
     var body: some View {
         ZStack {
-            Circle()
+            Image(imageName)
+                .resizable()
+                .scaledToFill()
+                .frame(width: size, height: size)
+                .clipped()
+
+            LinearGradient(
+                colors: [Color.clear, Color("AppBackground").opacity(0.45)],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+
+            VStack(spacing: 2) {
+                Spacer()
+                Text(String(title.prefix(1)).uppercased())
+                    .font(.system(size: size * 0.22, weight: .bold, design: .rounded))
+                    .foregroundStyle(Color("AppTextPrimary"))
+                    .padding(.bottom, 6)
+            }
+            .frame(width: size, height: size)
+        }
+        .frame(width: size, height: size)
+        .clipShape(RoundedRectangle(cornerRadius: size * 0.22, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: size * 0.22, style: .continuous)
                 .stroke(
                     LinearGradient(
                         colors: [Color("AppPrimary"), Color("AppAccent")],
                         startPoint: .topLeading,
                         endPoint: .bottomTrailing
                     ),
-                    lineWidth: 2.5
+                    lineWidth: 1.5
                 )
-                .frame(width: size + 6, height: size + 6)
-            RoundedRectangle(cornerRadius: size * 0.22, style: .continuous)
-                .fill(
-                    LinearGradient(
-                        colors: [Color("AppSurface"), Color("AppPrimary").opacity(0.35)],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
-                )
-                .frame(width: size, height: size)
-            VStack(spacing: 4) {
-                Image(systemName: "fork.knife")
-                    .font(.system(size: size * 0.22))
-                    .foregroundStyle(Color("AppAccent"))
-                Text(String(title.prefix(1)).uppercased())
-                    .font(.system(size: size * 0.24, weight: .bold, design: .rounded))
-                    .foregroundStyle(Color("AppTextPrimary").opacity(0.45))
-            }
-        }
+        )
     }
 }
 
@@ -119,22 +133,20 @@ struct RecipeHeroCard: View {
 
     var body: some View {
         ZStack(alignment: .bottomLeading) {
-            RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .fill(
-                    LinearGradient(
-                        colors: [Color("AppPrimary").opacity(0.55), Color("AppSurface"), Color("AppBackground")],
-                        startPoint: .topTrailing,
-                        endPoint: .bottomLeading
-                    )
-                )
+            Image(RecipeVisualCatalog.imageName(for: recipe.id))
+                .resizable()
+                .scaledToFill()
                 .frame(height: 190)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 22, style: .continuous)
-                        .stroke(Color("AppAccent").opacity(0.35), lineWidth: 1)
-                )
+                .clipped()
+
+            LinearGradient(
+                colors: [Color.clear, Color("AppBackground").opacity(0.92)],
+                startPoint: .top,
+                endPoint: .bottom
+            )
 
             HStack(alignment: .bottom, spacing: 16) {
-                RecipeThumbnailView(title: recipe.title, size: 88)
+                RecipeThumbnailView(title: recipe.title, size: 72, recipeID: recipe.id)
                 VStack(alignment: .leading, spacing: 8) {
                     Text(recipe.title)
                         .font(.title2.bold())
@@ -149,6 +161,7 @@ struct RecipeHeroCard: View {
             }
             .padding(18)
         }
+        .frame(height: 190)
         .appHeroFrame(cornerRadius: 22, highlighted: true)
     }
 }

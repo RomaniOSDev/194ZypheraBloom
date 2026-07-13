@@ -84,29 +84,29 @@ struct CustomTabBar: View {
 }
 
 enum MainTab: Int, CaseIterable, Hashable {
-    case home
-    case recipes
-    case kitchen
-    case achievements
-    case settings
+    case tonight
+    case dinners
+    case week
+    case shop
+    case more
 
     var title: String {
         switch self {
-        case .home: return "Home"
-        case .recipes: return "Recipes"
-        case .kitchen: return "Kitchen"
-        case .achievements: return "Badges"
-        case .settings: return "Settings"
+        case .tonight: return "Tonight"
+        case .dinners: return "Dinners"
+        case .week: return "Week"
+        case .shop: return "Shop"
+        case .more: return "More"
         }
     }
 
     var icon: String {
         switch self {
-        case .home: return "house.fill"
-        case .recipes: return "book.fill"
-        case .kitchen: return "refrigerator.fill"
-        case .achievements: return "star.circle.fill"
-        case .settings: return "gearshape.fill"
+        case .tonight: return "moon.stars.fill"
+        case .dinners: return "fork.knife"
+        case .week: return "calendar"
+        case .shop: return "cart.fill"
+        case .more: return "ellipsis.circle.fill"
         }
     }
 }

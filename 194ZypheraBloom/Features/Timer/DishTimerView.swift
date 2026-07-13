@@ -6,58 +6,56 @@ struct DishTimerView: View {
     @StateObject private var viewModel = DishTimerViewModel()
 
     var body: some View {
-        NavigationStack {
-            ZStack {
-                AppBackgroundView()
-                ZStack(alignment: .bottomTrailing) {
-                    TimelineView(.periodic(from: .now, by: 1)) { _ in
-                        Group {
-                            if viewModel.isEmpty {
-                                emptyState
-                            } else {
-                                timerList
-                            }
-                        }
-                        .onChange(of: scenePhase) { phase in
-                            viewModel.tickTimers(isActive: phase == .active)
-                        }
-                        .onAppear {
-                            viewModel.tickTimers(isActive: scenePhase == .active)
+        ZStack {
+            AppBackgroundView()
+            ZStack(alignment: .bottomTrailing) {
+                TimelineView(.periodic(from: .now, by: 1)) { _ in
+                    Group {
+                        if viewModel.isEmpty {
+                            emptyState
+                        } else {
+                            timerList
                         }
                     }
-
-                    if !viewModel.isEmpty {
-                        FloatingActionButton(icon: "plus") {
-                            FeedbackManager.lightTap()
-                            viewModel.showAddSheet = true
-                        }
-                        .padding(.trailing, 16)
-                        .padding(.bottom, 12)
+                    .onChange(of: scenePhase) { phase in
+                        viewModel.tickTimers(isActive: phase == .active)
                     }
-
-                    if viewModel.showConfetti {
-                        ConfettiView().frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .onAppear {
+                        viewModel.tickTimers(isActive: scenePhase == .active)
                     }
                 }
-            }
-            .navigationTitle("Dish Timer")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Menu {
-                        Toggle("Sound", isOn: $store.isSoundEnabled)
-                    } label: {
-                        Image(systemName: "ellipsis.circle.fill")
-                            .foregroundStyle(Color("AppPrimary"))
-                            .frame(width: 44, height: 44)
+
+                if !viewModel.isEmpty {
+                    FloatingActionButton(icon: "plus") {
+                        FeedbackManager.lightTap()
+                        viewModel.showAddSheet = true
                     }
+                    .padding(.trailing, 16)
+                    .padding(.bottom, 12)
+                }
+
+                if viewModel.showConfetti {
+                    ConfettiView().frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
             }
-            .appNavigationChrome()
-            .sheet(isPresented: $viewModel.showAddSheet) { AddTimerSheet(viewModel: viewModel) }
-            .sheet(item: $viewModel.renamingTimer) { timer in
-                RenameTimerSheet(viewModel: viewModel, timer: timer)
+        }
+        .navigationTitle("Prep Timers")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Menu {
+                    Toggle("Sound", isOn: $store.isSoundEnabled)
+                } label: {
+                    Image(systemName: "ellipsis.circle.fill")
+                        .foregroundStyle(Color("AppPrimary"))
+                        .frame(width: 44, height: 44)
+                }
             }
+        }
+        .appNavigationChrome()
+        .sheet(isPresented: $viewModel.showAddSheet) { AddTimerSheet(viewModel: viewModel) }
+        .sheet(item: $viewModel.renamingTimer) { timer in
+            RenameTimerSheet(viewModel: viewModel, timer: timer)
         }
         .onAppear { viewModel.bind(store: store) }
     }

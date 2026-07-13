@@ -49,7 +49,7 @@ struct RecipesView: View {
                     SuccessCheckmarkOverlay(isVisible: $viewModel.showSuccessCheck)
                 }
             }
-            .navigationTitle("Recipes")
+            .navigationTitle("Dinners")
             .navigationBarTitleDisplayMode(.large)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -70,7 +70,7 @@ struct RecipesView: View {
             .searchable(
                 text: $viewModel.searchText,
                 placement: .navigationBarDrawer(displayMode: .always),
-                prompt: "Search recipes"
+                prompt: "Search dinners"
             )
             .navigationDestination(for: Recipe.self) { recipe in
                 RecipeDetailView(recipeID: recipe.id)
@@ -142,9 +142,9 @@ struct RecipesView: View {
 
                 EmptyStatePanel(
                     icon: "fork.knife",
-                    title: "Build your weeknight cookbook",
-                    message: "Import curated picks or add your own recipes to start cooking.",
-                    actionTitle: "Add New Recipe"
+                    title: "Build your dinner list",
+                    message: "Add your own 20-minute dinners or start from the seeded weeknight set.",
+                    actionTitle: "Add Dinner"
                 ) {
                     viewModel.showAddSheet = true
                 }

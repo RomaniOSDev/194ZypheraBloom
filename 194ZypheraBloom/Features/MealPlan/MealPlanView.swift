@@ -13,7 +13,7 @@ struct MealPlanView: View {
                 VStack(spacing: 16) {
                 StatsSummaryCard(metrics: [
                     (value: "\(filledDaysCount)", label: "Planned", icon: "calendar"),
-                    (value: "\(linkedRecipesCount)", label: "Recipes", icon: "book.fill"),
+                    (value: "\(linkedRecipesCount)", label: "Dinners", icon: "fork.knife"),
                     (value: "\(store.mealPlansCompleted)", label: "Saved", icon: "checkmark.seal.fill")
                 ])
 
@@ -57,7 +57,7 @@ struct MealPlanView: View {
                 .opacity(canCompletePlan ? 1 : 0.5)
 
                 Button { showGroceryConfirm = true } label: {
-                    Label("Generate Grocery from Plan", systemImage: "cart.badge.plus")
+                    Label("Build Shop List from Week", systemImage: "cart.badge.plus")
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(SecondaryButtonStyle())
@@ -70,16 +70,20 @@ struct MealPlanView: View {
         .sheet(item: $pickingDay) { day in
             RecipePickerSheet(dayID: day.id).environmentObject(store)
         }
-        .alert("Generate Grocery List?", isPresented: $showGroceryConfirm) {
-            Button("Generate") {
+        .alert("Build Shop List?", isPresented: $showGroceryConfirm) {
+            Button("Build") {
                 store.generateGroceryFromMealPlan()
                 showSuccessCheck = true
             }
             Button("Cancel", role: .cancel) { FeedbackManager.lightTap() }
         } message: {
-            Text("Ingredients from planned recipes will be added, skipping pantry items.")
+            Text("Ingredients from this week’s dinners will be added, skipping pantry staples.")
         }
         .overlay { SuccessCheckmarkOverlay(isVisible: $showSuccessCheck) }
+        .navigationTitle("This Week")
+        .navigationBarTitleDisplayMode(.large)
+        .appNavigationChrome()
+        .appTabBarSafePadding()
     }
 
     private func displayTitle(for day: MealPlanDay) -> String {
@@ -120,7 +124,7 @@ private struct RecipePickerSheet: View {
                 AppBackgroundView()
                 List {
                     if store.recipes.isEmpty {
-                        Text("Add recipes first to plan meals.")
+                        Text("Add dinners first to fill the week.")
                             .foregroundStyle(Color("AppTextSecondary"))
                     } else {
                         ForEach(store.recipes) { recipe in
@@ -136,7 +140,7 @@ private struct RecipePickerSheet: View {
                 }
                 .listStyle(.plain)
                 .appScrollScreenStyle()
-                .navigationTitle("Choose Recipe")
+                .navigationTitle("Choose Dinner")
                 .navigationBarTitleDisplayMode(.inline)
                 .appNavigationChrome()
                 .toolbar {

@@ -28,7 +28,7 @@ struct GroceryOrganizerView: View {
                     SuccessCheckmarkOverlay(isVisible: $viewModel.showSuccessCheck)
                 }
             }
-            .navigationTitle("Grocery Organizer")
+            .navigationTitle("Shop List")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {

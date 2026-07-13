@@ -3,7 +3,7 @@ import SwiftUI
 struct MainTabView: View {
     @EnvironmentObject private var store: AppStorage
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-    @State private var selectedTab: MainTab = .home
+    @State private var selectedTab: MainTab = .tonight
 
     var body: some View {
         Group {
@@ -77,7 +77,7 @@ struct MainTabView: View {
             .background {
                 AppBackgroundView()
             }
-            .navigationTitle("Menu")
+            .navigationTitle("Tonight")
             .appNavigationChrome()
         } detail: {
             ZStack {
@@ -91,15 +91,17 @@ struct MainTabView: View {
     @ViewBuilder
     private func tabContent(for tab: MainTab) -> some View {
         switch tab {
-        case .home:
+        case .tonight:
             HomeView(selectedTab: $selectedTab)
-        case .recipes:
+        case .dinners:
             RecipesView()
-        case .kitchen:
-            KitchenHubView()
-        case .achievements:
-            AchievementsView()
-        case .settings:
+        case .week:
+            NavigationStack {
+                MealPlanView()
+            }
+        case .shop:
+            GroceryOrganizerView()
+        case .more:
             SettingsView()
         }
     }

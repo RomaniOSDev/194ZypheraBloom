@@ -7,28 +7,28 @@ struct OnboardingView: View {
 
     private let pages: [OnboardingPage] = [
         OnboardingPage(
-            headline: "Grow Your Weekly Bloom",
-            description: "A personal rhythm score that rewards meal planning, grocery progress, cooking sessions, and consistency.",
-            style: .weeklyBloom,
-            icon: "leaf.circle.fill",
-            badge: "Bloom Score",
-            subtitle: "Track momentum, not perfection"
-        ),
-        OnboardingPage(
-            headline: "Cook From Weeknight Picks",
-            description: "Import curated plant-forward recipes designed for busy evenings under 30 minutes.",
+            headline: "Decide Tonight First",
+            description: "Pick one dinner for tonight. No endless browsing — one plate, one plan.",
             style: .weeknightPicks,
-            icon: "fork.knife.circle.fill",
-            badge: "Weeknight Picks",
-            subtitle: "Original recipes, ready to import"
+            icon: "moon.stars.fill",
+            badge: "Tonight",
+            subtitle: "One dinner. Clear next step."
         ),
         OnboardingPage(
-            headline: "Prep Windows & Smart Swaps",
-            description: "See when to start cooking and get ingredient swap ideas tailored to each recipe.",
+            headline: "Start Prep on a Timer",
+            description: "Hit Start Prep and cook against a focused window sized to that dinner.",
             style: .prepAndSwaps,
-            icon: "arrow.triangle.swap",
-            badge: "Prep Guide",
-            subtitle: "Less stress before dinner"
+            icon: "timer",
+            badge: "Prep",
+            subtitle: "From decision to stove"
+        ),
+        OnboardingPage(
+            headline: "Shop Only What You Need",
+            description: "Push tonight’s ingredients into your shop list, skip pantry staples, and check them off.",
+            style: .grocery,
+            icon: "cart.fill",
+            badge: "Shop",
+            subtitle: "Dinner → list → done"
         )
     ]
 
@@ -74,7 +74,7 @@ struct OnboardingView: View {
 
             Button(action: advance) {
                 Label(
-                    page < pages.count - 1 ? "Continue" : "Start My Bloom",
+                    page < pages.count - 1 ? "Continue" : "Plan Tonight",
                     systemImage: page < pages.count - 1 ? "arrow.right" : "checkmark"
                 )
                 .frame(maxWidth: isRegularWidth ? 420 : .infinity)
@@ -132,7 +132,6 @@ struct OnboardingView: View {
                     badge: item.badge,
                     subtitle: item.subtitle
                 )
-
                 onboardingTextCard(item: item, step: step)
                 onboardingFeatureRow(for: step)
             }
@@ -216,23 +215,11 @@ struct OnboardingView: View {
     private func featureChips(for step: Int) -> [(icon: String, title: String)] {
         switch step {
         case 1:
-            return [
-                ("chart.line.uptrend.xyaxis", "Score"),
-                ("calendar", "Weekly"),
-                ("flame.fill", "Streak")
-            ]
+            return [("moon.stars.fill", "Tonight"), ("fork.knife", "Under 20"), ("calendar", "Week")]
         case 2:
-            return [
-                ("leaf.fill", "Plant-forward"),
-                ("clock.fill", "Under 30m"),
-                ("square.and.arrow.down", "Import")
-            ]
+            return [("timer", "Prep"), ("flame.fill", "Cook"), ("clock", "Window")]
         default:
-            return [
-                ("clock.badge.checkmark", "Prep Window"),
-                ("arrow.triangle.swap", "Swaps"),
-                ("list.bullet", "Steps")
-            ]
+            return [("cart.fill", "Shop"), ("archivebox.fill", "Pantry"), ("checkmark", "Done")]
         }
     }
 
@@ -273,7 +260,7 @@ private struct OnboardingHeroPanel: View {
 
     var body: some View {
         ZStack(alignment: .bottomLeading) {
-            AppFeatureIllustration(style: style, cornerRadius: 24)
+            AppFeatureIllustration(style: style, cornerRadius: 24, showsIconOverlay: false)
                 .frame(height: heroHeight)
 
             LinearGradient(

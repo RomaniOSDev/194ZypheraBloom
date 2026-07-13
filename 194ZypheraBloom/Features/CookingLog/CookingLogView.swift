@@ -27,7 +27,7 @@ struct CookingLogView: View {
                     LazyVStack(alignment: .leading, spacing: 18) {
                         StatsSummaryCard(metrics: [
                             (value: "\(store.cookingLog.count)", label: "Sessions", icon: "flame.fill"),
-                            (value: "\(uniqueRecipes)", label: "Recipes", icon: "book.fill"),
+                            (value: "\(uniqueRecipes)", label: "Dinners", icon: "fork.knife"),
                             (value: "\(store.streakDays)", label: "Streak", icon: "calendar")
                         ])
 

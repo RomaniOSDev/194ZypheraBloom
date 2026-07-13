@@ -51,7 +51,7 @@ struct RecipeDetailView: View {
                     Button {
                         showGroceryConfirm = true
                     } label: {
-                        Label("Add to Grocery", systemImage: "cart.badge.plus")
+                        Label("Add to Shop", systemImage: "cart.badge.plus")
                     }
                 } label: {
                     Image(systemName: "ellipsis.circle")
@@ -72,7 +72,7 @@ struct RecipeDetailView: View {
                     .environmentObject(store)
             }
         }
-        .alert("Add to Grocery?", isPresented: $showGroceryConfirm) {
+        .alert("Add to Shop List?", isPresented: $showGroceryConfirm) {
             Button("Add", role: .none) {
                 if let recipe {
                     store.addIngredientsToGrocery(from: recipe, portions: targetPortions)
@@ -83,7 +83,7 @@ struct RecipeDetailView: View {
                 FeedbackManager.lightTap()
             }
         } message: {
-            Text("Ingredients will be added to your grocery list, skipping items already in your pantry.")
+            Text("Ingredients will be added to your shop list, skipping pantry staples.")
         }
         .onAppear {
             refreshState()
@@ -101,7 +101,7 @@ struct RecipeDetailView: View {
 
                 LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
                     ActionTileCell(icon: "flame.fill", title: "Cook") { showCookingMode = true }
-                    ActionTileCell(icon: "cart.badge.plus", title: "Grocery") { showGroceryConfirm = true }
+                    ActionTileCell(icon: "cart.badge.plus", title: "Shop") { showGroceryConfirm = true }
                     ActionTileCell(icon: "pencil", title: "Edit") { showEditSheet = true }
                 }
 
@@ -260,9 +260,10 @@ struct RecipeDetailView: View {
 
 struct RecipeCardIllustration: View {
     let title: String
+    var recipeID: String? = nil
 
     var body: some View {
-        RecipeThumbnailView(title: title, size: 120)
+        RecipeThumbnailView(title: title, size: 120, recipeID: recipeID)
             .frame(maxWidth: .infinity)
             .padding(.vertical, 20)
             .appCard(padding: 16, elevation: .raised)

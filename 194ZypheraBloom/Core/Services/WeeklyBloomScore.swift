@@ -9,23 +9,23 @@ struct WeeklyBloomScore {
 
     var levelTitle: String {
         switch score {
-        case 0..<25: return "Just Planted"
-        case 25..<50: return "Sprouting"
-        case 50..<75: return "In Bloom"
-        default: return "Full Bloom"
+        case 0..<25: return "Getting Started"
+        case 25..<50: return "Finding Rhythm"
+        case 50..<75: return "Weeknight Ready"
+        default: return "On Autopilot"
         }
     }
 
     var summary: String {
         switch score {
         case 0..<25:
-            return "Plan one meal or add a weeknight pick to start growing your score."
+            return "Pick tonight’s dinner, start a prep timer, or fill a few weekdays to build momentum."
         case 25..<50:
-            return "Nice momentum. Keep filling your meal plan and checking off groceries."
+            return "Good progress. Keep assigning dinners and checking off shop items."
         case 50..<75:
-            return "Your weekly rhythm is taking shape. One more cook session pushes you higher."
+            return "Your weeknight rhythm is forming. One more cook session pushes you higher."
         default:
-            return "Strong week. You are balancing planning, shopping, and cooking beautifully."
+            return "Strong week. Planning, shopping, and cooking are working together."
         }
     }
 
@@ -60,12 +60,9 @@ struct WeeklyBloomScore {
     }
 
     static func prepWindowLabel(for recipe: Recipe?) -> String {
-        guard let recipe else { return "No meal planned yet" }
-        let prepLead = max(10, recipe.cookTimeMinutes + 12)
-        if prepLead <= 30 {
-            return "Start prep in about \(prepLead) minutes"
-        }
-        return "Allow \(prepLead) minutes including prep and cook time"
+        guard let recipe else { return "Choose tonight’s dinner to see your prep window" }
+        let minutes = max(12, recipe.cookTimeMinutes)
+        return "Prep window: about \(minutes) minutes end to end"
     }
 
     private static func isInCurrentWeek(_ date: Date) -> Bool {

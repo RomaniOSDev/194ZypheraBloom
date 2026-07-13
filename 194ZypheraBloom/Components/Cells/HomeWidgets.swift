@@ -6,7 +6,7 @@ struct HomeHeroBanner: View {
 
     var body: some View {
         ZStack(alignment: .bottomLeading) {
-            AppFeatureIllustration(style: .dashboard, cornerRadius: 22)
+            AppFeatureIllustration(style: .dashboard, cornerRadius: 22, showsIconOverlay: false)
                 .frame(height: 180)
 
             LinearGradient(
@@ -38,7 +38,7 @@ struct HomeWeeklyBloomWidget: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Weekly Bloom Score")
+                    Text("Weeknight Rhythm")
                         .font(.headline)
                         .foregroundStyle(Color("AppTextPrimary"))
                     Text(bloom.levelTitle)
@@ -113,7 +113,7 @@ struct HomeQuickWidget: View {
             action()
         }) {
             ZStack(alignment: .bottomLeading) {
-                AppFeatureIllustration(style: style, cornerRadius: 16)
+                AppFeatureIllustration(style: style, cornerRadius: 16, showsIconOverlay: false)
                     .frame(height: 120)
 
                 LinearGradient(
@@ -200,7 +200,7 @@ struct HomeTodayMealWidget: View {
             action()
         }) {
             HStack(spacing: 14) {
-                AppFeatureIllustration(style: .mealPlan, cornerRadius: 14)
+                AppFeatureIllustration(style: .mealPlan, cornerRadius: 14, showsIconOverlay: false)
                     .frame(width: 72, height: 72)
 
                 VStack(alignment: .leading, spacing: 6) {
@@ -238,7 +238,7 @@ struct HomeGroceryProgressWidget: View {
         }) {
             HStack(spacing: 14) {
                 ZStack(alignment: .bottomTrailing) {
-                    AppFeatureIllustration(style: .grocery, cornerRadius: 14)
+                    AppFeatureIllustration(style: .grocery, cornerRadius: 14, showsIconOverlay: false)
                         .frame(width: 72, height: 72)
                     if total > 0 {
                         Text("\(remaining)")
@@ -252,11 +252,11 @@ struct HomeGroceryProgressWidget: View {
                 }
 
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Grocery List")
+                    Text("Shop List")
                         .font(.headline)
                         .foregroundStyle(Color("AppTextPrimary"))
                     if total == 0 {
-                        Text("Add items for your next shop")
+                        Text("Add items for tonight’s dinner")
                             .font(.caption)
                             .foregroundStyle(Color("AppTextSecondary"))
                     } else {
@@ -286,14 +286,14 @@ struct WeeknightPicksPanel: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            SectionHeaderBar(title: "Weeknight Picks", trailing: "Curated")
-            Text("Original plant-forward recipes you can import into your cookbook.")
+            SectionHeaderBar(title: "Fast Dinners", trailing: "Curated")
+            Text("Plant-forward dinners designed for busy evenings. Tap Add to keep one in your list.")
                 .font(.caption)
                 .foregroundStyle(Color("AppTextSecondary"))
 
             ForEach(picks.prefix(4)) { recipe in
                 HStack(spacing: 12) {
-                    RecipeThumbnailView(title: recipe.title, size: 52)
+                    RecipeThumbnailView(title: recipe.title, size: 52, recipeID: recipe.id)
                     VStack(alignment: .leading, spacing: 4) {
                         Text(recipe.title)
                             .font(.subheadline.bold())
@@ -382,8 +382,27 @@ struct HomeRecentRecipeWidget: View {
                                 onSelect(recipe)
                             } label: {
                                 VStack(alignment: .leading, spacing: 8) {
-                                    RecipeThumbnailView(title: recipe.title, size: 88)
+                                    Image(RecipeVisualCatalog.imageName(for: recipe.id))
+                                        .resizable()
+                                        .scaledToFill()
                                         .frame(width: 140, height: 88)
+                                        .clipped()
+                                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                                        .overlay(alignment: .bottomLeading) {
+                                            Text(recipe.title)
+                                                .font(.caption.bold())
+                                                .foregroundStyle(Color("AppTextPrimary"))
+                                                .lineLimit(2)
+                                                .padding(8)
+                                                .frame(maxWidth: .infinity, alignment: .leading)
+                                                .background(
+                                                    LinearGradient(
+                                                        colors: [Color.clear, Color("AppBackground").opacity(0.9)],
+                                                        startPoint: .top,
+                                                        endPoint: .bottom
+                                                    )
+                                                )
+                                        }
                                     Label("\(recipe.cookTimeMinutes) min", systemImage: "clock")
                                         .font(.caption2)
                                         .foregroundStyle(Color("AppTextSecondary"))

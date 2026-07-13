@@ -9,40 +9,38 @@ struct AchievementsView: View {
     ]
 
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(spacing: 20) {
-                    StatsSummaryCard(metrics: [
-                        (value: "\(unlockedCount)", label: "Badges", icon: "star.fill"),
-                        (value: "\(store.recipesViewed)", label: "Viewed", icon: "eye.fill"),
-                        (value: "\(store.streakDays)", label: "Streak", icon: "flame.fill"),
-                        (value: "\(store.favouritesAdded)", label: "Favorites", icon: "heart.fill"),
-                        (value: "\(store.timersFinished)", label: "Timers", icon: "timer"),
-                        (value: "\(store.listsCompleted)", label: "Lists", icon: "cart.fill")
-                    ])
+        ScrollView {
+            VStack(spacing: 20) {
+                StatsSummaryCard(metrics: [
+                    (value: "\(unlockedCount)", label: "Done", icon: "star.fill"),
+                    (value: "\(store.recipesViewed)", label: "Viewed", icon: "eye.fill"),
+                    (value: "\(store.streakDays)", label: "Streak", icon: "flame.fill"),
+                    (value: "\(store.favouritesAdded)", label: "Favorites", icon: "heart.fill"),
+                    (value: "\(store.timersFinished)", label: "Timers", icon: "timer"),
+                    (value: "\(store.listsCompleted)", label: "Lists", icon: "cart.fill")
+                ])
 
-                    SectionHeaderBar(title: "All Badges", trailing: "\(unlockedCount)/\(AchievementDefinition.all.count)")
+                SectionHeaderBar(title: "Milestones", trailing: "\(unlockedCount)/\(AchievementDefinition.all.count)")
 
-                    LazyVGrid(columns: columns, spacing: 12) {
-                        ForEach(AchievementDefinition.all) { achievement in
-                            AchievementGridCell(
-                                achievement: achievement,
-                                isUnlocked: store.achievementsUnlocked[achievement.id] != nil
-                            )
-                        }
+                LazyVGrid(columns: columns, spacing: 12) {
+                    ForEach(AchievementDefinition.all) { achievement in
+                        AchievementGridCell(
+                            achievement: achievement,
+                            isUnlocked: store.achievementsUnlocked[achievement.id] != nil
+                        )
                     }
                 }
-                .padding(.horizontal, 16)
-                .padding(.bottom, 16)
             }
-            .appTabBarSafePadding()
-            .background {
-                AppBackgroundView()
-            }
-            .navigationTitle("Achievements")
-            .navigationBarTitleDisplayMode(.large)
-            .appNavigationChrome()
+            .padding(.horizontal, 16)
+            .padding(.bottom, 16)
         }
+        .appTabBarSafePadding()
+        .background {
+            AppBackgroundView()
+        }
+        .navigationTitle("Milestones")
+        .navigationBarTitleDisplayMode(.large)
+        .appNavigationChrome()
         .onAppear { store.checkAchievements() }
     }
 
