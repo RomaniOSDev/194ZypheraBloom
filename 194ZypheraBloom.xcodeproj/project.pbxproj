@@ -7,136 +7,158 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		30BE4B8C2FCA360F00ED4307 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 30BE4B812FCA360F00ED4307 /* Assets.xcassets */; };
-		30BE4B8E2FCA360F00ED4307 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 30BE4B852FCA360F00ED4307 /* LaunchScreen.storyboard */; };
-		30BE4B8F2FCA360F00ED4307 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 30BE4B872FCA360F00ED4307 /* Main.storyboard */; };
-		30BE4B902FCA360F00ED4307 /* privacy_policy.md in Resources */ = {isa = PBXBuildFile; fileRef = 30BE4B882FCA360F00ED4307 /* privacy_policy.md */; };
-		30BE4B912FCA360F00ED4307 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B332FCA360F00ED4307 /* MainTabView.swift */; };
-		30BE4B922FCA360F00ED4307 /* AppBackgroundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B352FCA360F00ED4307 /* AppBackgroundView.swift */; };
-		30BE4B932FCA360F00ED4307 /* PrimaryButtonStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B372FCA360F00ED4307 /* PrimaryButtonStyle.swift */; };
-		30BE4B942FCA360F00ED4307 /* GroceryListCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B392FCA360F00ED4307 /* GroceryListCell.swift */; };
-		30BE4B952FCA360F00ED4307 /* HomeWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B3A2FCA360F00ED4307 /* HomeWidgets.swift */; };
-		30BE4B962FCA360F00ED4307 /* RecipeListCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B3B2FCA360F00ED4307 /* RecipeListCell.swift */; };
-		30BE4B972FCA360F00ED4307 /* SharedListCells.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B3C2FCA360F00ED4307 /* SharedListCells.swift */; };
-		30BE4B982FCA360F00ED4307 /* TimerListCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B3D2FCA360F00ED4307 /* TimerListCell.swift */; };
-		30BE4B992FCA360F00ED4307 /* AppCardModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B3F2FCA360F00ED4307 /* AppCardModifier.swift */; };
-		30BE4B9A2FCA360F00ED4307 /* AppDepthStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B402FCA360F00ED4307 /* AppDepthStyle.swift */; };
-		30BE4B9B2FCA360F00ED4307 /* AchievementBannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B422FCA360F00ED4307 /* AchievementBannerView.swift */; };
-		30BE4B9C2FCA360F00ED4307 /* ConfettiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B432FCA360F00ED4307 /* ConfettiView.swift */; };
-		30BE4B9D2FCA360F00ED4307 /* StarBurstView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B442FCA360F00ED4307 /* StarBurstView.swift */; };
-		30BE4B9E2FCA360F00ED4307 /* SuccessCheckmarkOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B452FCA360F00ED4307 /* SuccessCheckmarkOverlay.swift */; };
-		30BE4B9F2FCA360F00ED4307 /* ShakeEffect.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B472FCA360F00ED4307 /* ShakeEffect.swift */; };
-		30BE4BA02FCA360F00ED4307 /* CustomTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B492FCA360F00ED4307 /* CustomTabBar.swift */; };
-		30BE4BA12FCA360F00ED4307 /* AppExternalLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B4C2FCA360F00ED4307 /* AppExternalLink.swift */; };
-		30BE4BA22FCA360F00ED4307 /* Notification+DataReset.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B4E2FCA360F00ED4307 /* Notification+DataReset.swift */; };
-		30BE4BA32FCA360F00ED4307 /* AchievementDefinition.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B502FCA360F00ED4307 /* AchievementDefinition.swift */; };
-		30BE4BA42FCA360F00ED4307 /* CookingLogEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B512FCA360F00ED4307 /* CookingLogEntry.swift */; };
-		30BE4BA52FCA360F00ED4307 /* DishTimerItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B522FCA360F00ED4307 /* DishTimerItem.swift */; };
-		30BE4BA62FCA360F00ED4307 /* GroceryItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B532FCA360F00ED4307 /* GroceryItem.swift */; };
-		30BE4BA72FCA360F00ED4307 /* GroceryTemplate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B542FCA360F00ED4307 /* GroceryTemplate.swift */; };
-		30BE4BA82FCA360F00ED4307 /* MealPlanDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B552FCA360F00ED4307 /* MealPlanDay.swift */; };
-		30BE4BA92FCA360F00ED4307 /* PantryItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B562FCA360F00ED4307 /* PantryItem.swift */; };
-		30BE4BAA2FCA360F00ED4307 /* Recipe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B572FCA360F00ED4307 /* Recipe.swift */; };
-		30BE4BAB2FCA360F00ED4307 /* RecipeTag.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B582FCA360F00ED4307 /* RecipeTag.swift */; };
-		30BE4BAC2FCA360F00ED4307 /* TimerPreset.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B592FCA360F00ED4307 /* TimerPreset.swift */; };
-		30BE4BAD2FCA360F00ED4307 /* AppStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B5B2FCA360F00ED4307 /* AppStorage.swift */; };
-		30BE4BAE2FCA360F00ED4307 /* AchievementEvaluator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B5D2FCA360F00ED4307 /* AchievementEvaluator.swift */; };
-		30BE4BAF2FCA360F00ED4307 /* FeedbackManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B5E2FCA360F00ED4307 /* FeedbackManager.swift */; };
-		30BE4BB02FCA360F00ED4307 /* GroceryGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B5F2FCA360F00ED4307 /* GroceryGenerator.swift */; };
-		30BE4BB12FCA360F00ED4307 /* PortionScaler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B602FCA360F00ED4307 /* PortionScaler.swift */; };
-		30BE4BB22FCA360F00ED4307 /* AchievementsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B632FCA360F00ED4307 /* AchievementsView.swift */; };
-		30BE4BB32FCA360F00ED4307 /* CookingLogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B652FCA360F00ED4307 /* CookingLogView.swift */; };
-		30BE4BB42FCA360F00ED4307 /* GroceryOrganizerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B672FCA360F00ED4307 /* GroceryOrganizerView.swift */; };
-		30BE4BB52FCA360F00ED4307 /* GroceryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B682FCA360F00ED4307 /* GroceryViewModel.swift */; };
-		30BE4BB62FCA360F00ED4307 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B6A2FCA360F00ED4307 /* HomeView.swift */; };
-		30BE4BB72FCA360F00ED4307 /* KitchenHubView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B6C2FCA360F00ED4307 /* KitchenHubView.swift */; };
-		30BE4BB82FCA360F00ED4307 /* MealPlanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B6E2FCA360F00ED4307 /* MealPlanView.swift */; };
-		30BE4BB92FCA360F00ED4307 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B702FCA360F00ED4307 /* OnboardingView.swift */; };
-		30BE4BBA2FCA360F00ED4307 /* PantryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B722FCA360F00ED4307 /* PantryView.swift */; };
-		30BE4BBB2FCA360F00ED4307 /* CookingModeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B742FCA360F00ED4307 /* CookingModeView.swift */; };
-		30BE4BBC2FCA360F00ED4307 /* RecipeDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B752FCA360F00ED4307 /* RecipeDetailView.swift */; };
-		30BE4BBD2FCA360F00ED4307 /* RecipeFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B762FCA360F00ED4307 /* RecipeFormView.swift */; };
-		30BE4BBE2FCA360F00ED4307 /* RecipesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B772FCA360F00ED4307 /* RecipesView.swift */; };
-		30BE4BBF2FCA360F00ED4307 /* RecipesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B782FCA360F00ED4307 /* RecipesViewModel.swift */; };
-		30BE4BC02FCA360F00ED4307 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B7A2FCA360F00ED4307 /* SettingsView.swift */; };
-		30BE4BC12FCA360F00ED4307 /* DishTimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B7C2FCA360F00ED4307 /* DishTimerView.swift */; };
-		30BE4BC22FCA360F00ED4307 /* DishTimerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B7D2FCA360F00ED4307 /* DishTimerViewModel.swift */; };
-		30BE4BC32FCA360F00ED4307 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B802FCA360F00ED4307 /* AppDelegate.swift */; };
-		30BE4BC42FCA360F00ED4307 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B822FCA360F00ED4307 /* ContentView.swift */; };
-		30BE4BC52FCA360F00ED4307 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B892FCA360F00ED4307 /* SceneDelegate.swift */; };
-		30BE4BC62FCA360F00ED4307 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4B8A2FCA360F00ED4307 /* ViewController.swift */; };
-		30BE4BC72FCA360F00ED4307 /* AppFeatureIllustration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4BCD2FCA360F00ED4307 /* AppFeatureIllustration.swift */; };
-		30BE4BC82FCA360F00ED4307 /* StarterRecipeCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4BCE2FCA360F00ED4307 /* StarterRecipeCatalog.swift */; };
-		30BE4BC92FCA360F00ED4307 /* WeeklyBloomScore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4BCF2FCA360F00ED4307 /* WeeklyBloomScore.swift */; };
-		30BE4BCA2FCA360F00ED4307 /* IngredientSwapAdvisor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE4BD02FCA360F00ED4307 /* IngredientSwapAdvisor.swift */; };
+		30EEDC6E30229C0F00BFEA6C /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC0530229C0F00BFEA6C /* MainTabView.swift */; };
+		30EEDC6F30229C0F00BFEA6C /* AppBackgroundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC0730229C0F00BFEA6C /* AppBackgroundView.swift */; };
+		30EEDC7030229C0F00BFEA6C /* PrimaryButtonStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC0930229C0F00BFEA6C /* PrimaryButtonStyle.swift */; };
+		30EEDC7130229C0F00BFEA6C /* GroceryListCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC0B30229C0F00BFEA6C /* GroceryListCell.swift */; };
+		30EEDC7230229C0F00BFEA6C /* HomeWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC0C30229C0F00BFEA6C /* HomeWidgets.swift */; };
+		30EEDC7330229C0F00BFEA6C /* RecipeListCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC0D30229C0F00BFEA6C /* RecipeListCell.swift */; };
+		30EEDC7430229C0F00BFEA6C /* SharedListCells.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC0E30229C0F00BFEA6C /* SharedListCells.swift */; };
+		30EEDC7530229C0F00BFEA6C /* TimerListCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC0F30229C0F00BFEA6C /* TimerListCell.swift */; };
+		30EEDC7630229C0F00BFEA6C /* AppCardModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC1130229C0F00BFEA6C /* AppCardModifier.swift */; };
+		30EEDC7730229C0F00BFEA6C /* AppDepthStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC1230229C0F00BFEA6C /* AppDepthStyle.swift */; };
+		30EEDC7830229C0F00BFEA6C /* AppFeatureIllustration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC1330229C0F00BFEA6C /* AppFeatureIllustration.swift */; };
+		30EEDC7930229C0F00BFEA6C /* AchievementBannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC1530229C0F00BFEA6C /* AchievementBannerView.swift */; };
+		30EEDC7A30229C0F00BFEA6C /* ConfettiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC1630229C0F00BFEA6C /* ConfettiView.swift */; };
+		30EEDC7B30229C0F00BFEA6C /* StarBurstView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC1730229C0F00BFEA6C /* StarBurstView.swift */; };
+		30EEDC7C30229C0F00BFEA6C /* SuccessCheckmarkOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC1830229C0F00BFEA6C /* SuccessCheckmarkOverlay.swift */; };
+		30EEDC7D30229C0F00BFEA6C /* ShakeEffect.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC1A30229C0F00BFEA6C /* ShakeEffect.swift */; };
+		30EEDC7E30229C0F00BFEA6C /* CustomTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC1C30229C0F00BFEA6C /* CustomTabBar.swift */; };
+		30EEDC7F30229C0F00BFEA6C /* AppExternalLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC1F30229C0F00BFEA6C /* AppExternalLink.swift */; };
+		30EEDC8030229C0F00BFEA6C /* Notification+DataReset.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC2130229C0F00BFEA6C /* Notification+DataReset.swift */; };
+		30EEDC8130229C0F00BFEA6C /* AchievementDefinition.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC2330229C0F00BFEA6C /* AchievementDefinition.swift */; };
+		30EEDC8230229C0F00BFEA6C /* CookingLogEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC2430229C0F00BFEA6C /* CookingLogEntry.swift */; };
+		30EEDC8330229C0F00BFEA6C /* DishTimerItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC2530229C0F00BFEA6C /* DishTimerItem.swift */; };
+		30EEDC8430229C0F00BFEA6C /* GroceryItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC2630229C0F00BFEA6C /* GroceryItem.swift */; };
+		30EEDC8530229C0F00BFEA6C /* GroceryTemplate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC2730229C0F00BFEA6C /* GroceryTemplate.swift */; };
+		30EEDC8630229C0F00BFEA6C /* MealPlanDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC2830229C0F00BFEA6C /* MealPlanDay.swift */; };
+		30EEDC8730229C0F00BFEA6C /* PantryItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC2930229C0F00BFEA6C /* PantryItem.swift */; };
+		30EEDC8830229C0F00BFEA6C /* Recipe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC2A30229C0F00BFEA6C /* Recipe.swift */; };
+		30EEDC8930229C0F00BFEA6C /* RecipeTag.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC2B30229C0F00BFEA6C /* RecipeTag.swift */; };
+		30EEDC8A30229C0F00BFEA6C /* StarterRecipeCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC2C30229C0F00BFEA6C /* StarterRecipeCatalog.swift */; };
+		30EEDC8B30229C0F00BFEA6C /* TimerPreset.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC2D30229C0F00BFEA6C /* TimerPreset.swift */; };
+		30EEDC8C30229C0F00BFEA6C /* AppStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC2F30229C0F00BFEA6C /* AppStorage.swift */; };
+		30EEDC8D30229C0F00BFEA6C /* AchievementEvaluator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC3130229C0F00BFEA6C /* AchievementEvaluator.swift */; };
+		30EEDC8E30229C0F00BFEA6C /* FeedbackManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC3230229C0F00BFEA6C /* FeedbackManager.swift */; };
+		30EEDC8F30229C0F00BFEA6C /* GroceryGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC3330229C0F00BFEA6C /* GroceryGenerator.swift */; };
+		30EEDC9030229C0F00BFEA6C /* IngredientSwapAdvisor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC3430229C0F00BFEA6C /* IngredientSwapAdvisor.swift */; };
+		30EEDC9130229C0F00BFEA6C /* PortionScaler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC3530229C0F00BFEA6C /* PortionScaler.swift */; };
+		30EEDC9230229C0F00BFEA6C /* WeeklyBloomScore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC3630229C0F00BFEA6C /* WeeklyBloomScore.swift */; };
+		30EEDC9330229C0F00BFEA6C /* AchievementsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC3930229C0F00BFEA6C /* AchievementsView.swift */; };
+		30EEDC9430229C0F00BFEA6C /* CookingLogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC3B30229C0F00BFEA6C /* CookingLogView.swift */; };
+		30EEDC9530229C0F00BFEA6C /* GroceryOrganizerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC3D30229C0F00BFEA6C /* GroceryOrganizerView.swift */; };
+		30EEDC9630229C0F00BFEA6C /* GroceryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC3E30229C0F00BFEA6C /* GroceryViewModel.swift */; };
+		30EEDC9730229C0F00BFEA6C /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC4030229C0F00BFEA6C /* HomeView.swift */; };
+		30EEDC9830229C0F00BFEA6C /* KitchenHubView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC4230229C0F00BFEA6C /* KitchenHubView.swift */; };
+		30EEDC9930229C0F00BFEA6C /* MealPlanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC4430229C0F00BFEA6C /* MealPlanView.swift */; };
+		30EEDC9A30229C0F00BFEA6C /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC4630229C0F00BFEA6C /* OnboardingView.swift */; };
+		30EEDC9B30229C0F00BFEA6C /* PantryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC4830229C0F00BFEA6C /* PantryView.swift */; };
+		30EEDC9C30229C0F00BFEA6C /* CookingModeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC4A30229C0F00BFEA6C /* CookingModeView.swift */; };
+		30EEDC9D30229C0F00BFEA6C /* RecipeDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC4B30229C0F00BFEA6C /* RecipeDetailView.swift */; };
+		30EEDC9E30229C0F00BFEA6C /* RecipeFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC4C30229C0F00BFEA6C /* RecipeFormView.swift */; };
+		30EEDC9F30229C0F00BFEA6C /* RecipesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC4D30229C0F00BFEA6C /* RecipesView.swift */; };
+		30EEDCA030229C0F00BFEA6C /* RecipesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC4E30229C0F00BFEA6C /* RecipesViewModel.swift */; };
+		30EEDCA130229C0F00BFEA6C /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC5030229C0F00BFEA6C /* SettingsView.swift */; };
+		30EEDCA230229C0F00BFEA6C /* DishTimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC5230229C0F00BFEA6C /* DishTimerView.swift */; };
+		30EEDCA330229C0F00BFEA6C /* DishTimerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC5330229C0F00BFEA6C /* DishTimerViewModel.swift */; };
+		30EEDCA430229C0F00BFEA6C /* CalendarGateEvaluator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC5630229C0F00BFEA6C /* CalendarGateEvaluator.swift */; };
+		30EEDCA530229C0F00BFEA6C /* DeferredLaunchCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC5730229C0F00BFEA6C /* DeferredLaunchCanvas.swift */; };
+		30EEDCA630229C0F00BFEA6C /* LaunchDestination.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC5830229C0F00BFEA6C /* LaunchDestination.swift */; };
+		30EEDCA730229C0F00BFEA6C /* LaunchFlowResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC5930229C0F00BFEA6C /* LaunchFlowResolver.swift */; };
+		30EEDCA830229C0F00BFEA6C /* LaunchFlowSecrets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC5A30229C0F00BFEA6C /* LaunchFlowSecrets.swift */; };
+		30EEDCA930229C0F00BFEA6C /* LaunchSessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC5B30229C0F00BFEA6C /* LaunchSessionStore.swift */; };
+		30EEDCAA30229C0F00BFEA6C /* LaunchStagingState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC5C30229C0F00BFEA6C /* LaunchStagingState.swift */; };
+		30EEDCAB30229C0F00BFEA6C /* RemoteEntryProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC5D30229C0F00BFEA6C /* RemoteEntryProbe.swift */; };
+		30EEDCAC30229C0F00BFEA6C /* RemoteEntryURLComposer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC5E30229C0F00BFEA6C /* RemoteEntryURLComposer.swift */; };
+		30EEDCAD30229C0F00BFEA6C /* RootWindowPresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC5F30229C0F00BFEA6C /* RootWindowPresenter.swift */; };
+		30EEDCAE30229C0F00BFEA6C /* WebDocumentSurfaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC6030229C0F00BFEA6C /* WebDocumentSurfaceView.swift */; };
+		30EEDCAF30229C0F00BFEA6C /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC6230229C0F00BFEA6C /* AppDelegate.swift */; };
+		30EEDCB030229C0F00BFEA6C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC6430229C0F00BFEA6C /* ContentView.swift */; };
+		30EEDCB130229C0F00BFEA6C /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC6B30229C0F00BFEA6C /* SceneDelegate.swift */; };
+		30EEDCB230229C0F00BFEA6C /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30EEDC6C30229C0F00BFEA6C /* ViewController.swift */; };
+		30EEDCB330229C0F00BFEA6C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 30EEDC6330229C0F00BFEA6C /* Assets.xcassets */; };
+		30EEDCB530229C0F00BFEA6C /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 30EEDC6730229C0F00BFEA6C /* LaunchScreen.storyboard */; };
+		30EEDCB630229C0F00BFEA6C /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 30EEDC6930229C0F00BFEA6C /* Main.storyboard */; };
+		30EEDCB730229C0F00BFEA6C /* privacy_policy.md in Resources */ = {isa = PBXBuildFile; fileRef = 30EEDC6A30229C0F00BFEA6C /* privacy_policy.md */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		2F134CD20E203A5DD3511211 /* Pods-194ZypheraBloom.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-194ZypheraBloom.release.xcconfig"; path = "Target Support Files/Pods-194ZypheraBloom/Pods-194ZypheraBloom.release.xcconfig"; sourceTree = "<group>"; };
 		30BE49842FCA1F1100ED4307 /* 194ZypheraBloom.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = 194ZypheraBloom.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		30BE4B332FCA360F00ED4307 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
-		30BE4B352FCA360F00ED4307 /* AppBackgroundView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppBackgroundView.swift; sourceTree = "<group>"; };
-		30BE4B372FCA360F00ED4307 /* PrimaryButtonStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrimaryButtonStyle.swift; sourceTree = "<group>"; };
-		30BE4B392FCA360F00ED4307 /* GroceryListCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroceryListCell.swift; sourceTree = "<group>"; };
-		30BE4B3A2FCA360F00ED4307 /* HomeWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeWidgets.swift; sourceTree = "<group>"; };
-		30BE4B3B2FCA360F00ED4307 /* RecipeListCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeListCell.swift; sourceTree = "<group>"; };
-		30BE4B3C2FCA360F00ED4307 /* SharedListCells.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedListCells.swift; sourceTree = "<group>"; };
-		30BE4B3D2FCA360F00ED4307 /* TimerListCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerListCell.swift; sourceTree = "<group>"; };
-		30BE4B3F2FCA360F00ED4307 /* AppCardModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCardModifier.swift; sourceTree = "<group>"; };
-		30BE4B402FCA360F00ED4307 /* AppDepthStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDepthStyle.swift; sourceTree = "<group>"; };
-		30BE4B422FCA360F00ED4307 /* AchievementBannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementBannerView.swift; sourceTree = "<group>"; };
-		30BE4B432FCA360F00ED4307 /* ConfettiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfettiView.swift; sourceTree = "<group>"; };
-		30BE4B442FCA360F00ED4307 /* StarBurstView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StarBurstView.swift; sourceTree = "<group>"; };
-		30BE4B452FCA360F00ED4307 /* SuccessCheckmarkOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuccessCheckmarkOverlay.swift; sourceTree = "<group>"; };
-		30BE4B472FCA360F00ED4307 /* ShakeEffect.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShakeEffect.swift; sourceTree = "<group>"; };
-		30BE4B492FCA360F00ED4307 /* CustomTabBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomTabBar.swift; sourceTree = "<group>"; };
-		30BE4B4C2FCA360F00ED4307 /* AppExternalLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppExternalLink.swift; sourceTree = "<group>"; };
-		30BE4B4E2FCA360F00ED4307 /* Notification+DataReset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Notification+DataReset.swift"; sourceTree = "<group>"; };
-		30BE4B502FCA360F00ED4307 /* AchievementDefinition.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementDefinition.swift; sourceTree = "<group>"; };
-		30BE4B512FCA360F00ED4307 /* CookingLogEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CookingLogEntry.swift; sourceTree = "<group>"; };
-		30BE4B522FCA360F00ED4307 /* DishTimerItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DishTimerItem.swift; sourceTree = "<group>"; };
-		30BE4B532FCA360F00ED4307 /* GroceryItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroceryItem.swift; sourceTree = "<group>"; };
-		30BE4B542FCA360F00ED4307 /* GroceryTemplate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroceryTemplate.swift; sourceTree = "<group>"; };
-		30BE4B552FCA360F00ED4307 /* MealPlanDay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealPlanDay.swift; sourceTree = "<group>"; };
-		30BE4B562FCA360F00ED4307 /* PantryItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PantryItem.swift; sourceTree = "<group>"; };
-		30BE4B572FCA360F00ED4307 /* Recipe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Recipe.swift; sourceTree = "<group>"; };
-		30BE4B582FCA360F00ED4307 /* RecipeTag.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeTag.swift; sourceTree = "<group>"; };
-		30BE4B592FCA360F00ED4307 /* TimerPreset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerPreset.swift; sourceTree = "<group>"; };
-		30BE4B5B2FCA360F00ED4307 /* AppStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStorage.swift; sourceTree = "<group>"; };
-		30BE4B5D2FCA360F00ED4307 /* AchievementEvaluator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementEvaluator.swift; sourceTree = "<group>"; };
-		30BE4B5E2FCA360F00ED4307 /* FeedbackManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackManager.swift; sourceTree = "<group>"; };
-		30BE4B5F2FCA360F00ED4307 /* GroceryGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroceryGenerator.swift; sourceTree = "<group>"; };
-		30BE4B602FCA360F00ED4307 /* PortionScaler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortionScaler.swift; sourceTree = "<group>"; };
-		30BE4B632FCA360F00ED4307 /* AchievementsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementsView.swift; sourceTree = "<group>"; };
-		30BE4B652FCA360F00ED4307 /* CookingLogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CookingLogView.swift; sourceTree = "<group>"; };
-		30BE4B672FCA360F00ED4307 /* GroceryOrganizerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroceryOrganizerView.swift; sourceTree = "<group>"; };
-		30BE4B682FCA360F00ED4307 /* GroceryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroceryViewModel.swift; sourceTree = "<group>"; };
-		30BE4B6A2FCA360F00ED4307 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
-		30BE4B6C2FCA360F00ED4307 /* KitchenHubView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KitchenHubView.swift; sourceTree = "<group>"; };
-		30BE4B6E2FCA360F00ED4307 /* MealPlanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealPlanView.swift; sourceTree = "<group>"; };
-		30BE4B702FCA360F00ED4307 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
-		30BE4B722FCA360F00ED4307 /* PantryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PantryView.swift; sourceTree = "<group>"; };
-		30BE4B742FCA360F00ED4307 /* CookingModeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CookingModeView.swift; sourceTree = "<group>"; };
-		30BE4B752FCA360F00ED4307 /* RecipeDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeDetailView.swift; sourceTree = "<group>"; };
-		30BE4B762FCA360F00ED4307 /* RecipeFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeFormView.swift; sourceTree = "<group>"; };
-		30BE4B772FCA360F00ED4307 /* RecipesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipesView.swift; sourceTree = "<group>"; };
-		30BE4B782FCA360F00ED4307 /* RecipesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipesViewModel.swift; sourceTree = "<group>"; };
-		30BE4B7A2FCA360F00ED4307 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
-		30BE4B7C2FCA360F00ED4307 /* DishTimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DishTimerView.swift; sourceTree = "<group>"; };
-		30BE4B7D2FCA360F00ED4307 /* DishTimerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DishTimerViewModel.swift; sourceTree = "<group>"; };
-		30BE4B802FCA360F00ED4307 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
-		30BE4B812FCA360F00ED4307 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		30BE4B822FCA360F00ED4307 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		30BE4B832FCA360F00ED4307 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		30BE4B842FCA360F00ED4307 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
-		30BE4B862FCA360F00ED4307 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
-		30BE4B882FCA360F00ED4307 /* privacy_policy.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = privacy_policy.md; sourceTree = "<group>"; };
-		30BE4B892FCA360F00ED4307 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
-		30BE4B8A2FCA360F00ED4307 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
-		30BE4BCD2FCA360F00ED4307 /* AppFeatureIllustration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppFeatureIllustration.swift; sourceTree = "<group>"; };
-		30BE4BCE2FCA360F00ED4307 /* StarterRecipeCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StarterRecipeCatalog.swift; sourceTree = "<group>"; };
-		30BE4BCF2FCA360F00ED4307 /* WeeklyBloomScore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeeklyBloomScore.swift; sourceTree = "<group>"; };
-		30BE4BD02FCA360F00ED4307 /* IngredientSwapAdvisor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngredientSwapAdvisor.swift; sourceTree = "<group>"; };
+		30EEDC0530229C0F00BFEA6C /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		30EEDC0730229C0F00BFEA6C /* AppBackgroundView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppBackgroundView.swift; sourceTree = "<group>"; };
+		30EEDC0930229C0F00BFEA6C /* PrimaryButtonStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrimaryButtonStyle.swift; sourceTree = "<group>"; };
+		30EEDC0B30229C0F00BFEA6C /* GroceryListCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroceryListCell.swift; sourceTree = "<group>"; };
+		30EEDC0C30229C0F00BFEA6C /* HomeWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeWidgets.swift; sourceTree = "<group>"; };
+		30EEDC0D30229C0F00BFEA6C /* RecipeListCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeListCell.swift; sourceTree = "<group>"; };
+		30EEDC0E30229C0F00BFEA6C /* SharedListCells.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedListCells.swift; sourceTree = "<group>"; };
+		30EEDC0F30229C0F00BFEA6C /* TimerListCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerListCell.swift; sourceTree = "<group>"; };
+		30EEDC1130229C0F00BFEA6C /* AppCardModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCardModifier.swift; sourceTree = "<group>"; };
+		30EEDC1230229C0F00BFEA6C /* AppDepthStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDepthStyle.swift; sourceTree = "<group>"; };
+		30EEDC1330229C0F00BFEA6C /* AppFeatureIllustration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppFeatureIllustration.swift; sourceTree = "<group>"; };
+		30EEDC1530229C0F00BFEA6C /* AchievementBannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementBannerView.swift; sourceTree = "<group>"; };
+		30EEDC1630229C0F00BFEA6C /* ConfettiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfettiView.swift; sourceTree = "<group>"; };
+		30EEDC1730229C0F00BFEA6C /* StarBurstView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StarBurstView.swift; sourceTree = "<group>"; };
+		30EEDC1830229C0F00BFEA6C /* SuccessCheckmarkOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuccessCheckmarkOverlay.swift; sourceTree = "<group>"; };
+		30EEDC1A30229C0F00BFEA6C /* ShakeEffect.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShakeEffect.swift; sourceTree = "<group>"; };
+		30EEDC1C30229C0F00BFEA6C /* CustomTabBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomTabBar.swift; sourceTree = "<group>"; };
+		30EEDC1F30229C0F00BFEA6C /* AppExternalLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppExternalLink.swift; sourceTree = "<group>"; };
+		30EEDC2130229C0F00BFEA6C /* Notification+DataReset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Notification+DataReset.swift"; sourceTree = "<group>"; };
+		30EEDC2330229C0F00BFEA6C /* AchievementDefinition.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementDefinition.swift; sourceTree = "<group>"; };
+		30EEDC2430229C0F00BFEA6C /* CookingLogEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CookingLogEntry.swift; sourceTree = "<group>"; };
+		30EEDC2530229C0F00BFEA6C /* DishTimerItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DishTimerItem.swift; sourceTree = "<group>"; };
+		30EEDC2630229C0F00BFEA6C /* GroceryItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroceryItem.swift; sourceTree = "<group>"; };
+		30EEDC2730229C0F00BFEA6C /* GroceryTemplate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroceryTemplate.swift; sourceTree = "<group>"; };
+		30EEDC2830229C0F00BFEA6C /* MealPlanDay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealPlanDay.swift; sourceTree = "<group>"; };
+		30EEDC2930229C0F00BFEA6C /* PantryItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PantryItem.swift; sourceTree = "<group>"; };
+		30EEDC2A30229C0F00BFEA6C /* Recipe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Recipe.swift; sourceTree = "<group>"; };
+		30EEDC2B30229C0F00BFEA6C /* RecipeTag.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeTag.swift; sourceTree = "<group>"; };
+		30EEDC2C30229C0F00BFEA6C /* StarterRecipeCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StarterRecipeCatalog.swift; sourceTree = "<group>"; };
+		30EEDC2D30229C0F00BFEA6C /* TimerPreset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerPreset.swift; sourceTree = "<group>"; };
+		30EEDC2F30229C0F00BFEA6C /* AppStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStorage.swift; sourceTree = "<group>"; };
+		30EEDC3130229C0F00BFEA6C /* AchievementEvaluator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementEvaluator.swift; sourceTree = "<group>"; };
+		30EEDC3230229C0F00BFEA6C /* FeedbackManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackManager.swift; sourceTree = "<group>"; };
+		30EEDC3330229C0F00BFEA6C /* GroceryGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroceryGenerator.swift; sourceTree = "<group>"; };
+		30EEDC3430229C0F00BFEA6C /* IngredientSwapAdvisor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngredientSwapAdvisor.swift; sourceTree = "<group>"; };
+		30EEDC3530229C0F00BFEA6C /* PortionScaler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortionScaler.swift; sourceTree = "<group>"; };
+		30EEDC3630229C0F00BFEA6C /* WeeklyBloomScore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeeklyBloomScore.swift; sourceTree = "<group>"; };
+		30EEDC3930229C0F00BFEA6C /* AchievementsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementsView.swift; sourceTree = "<group>"; };
+		30EEDC3B30229C0F00BFEA6C /* CookingLogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CookingLogView.swift; sourceTree = "<group>"; };
+		30EEDC3D30229C0F00BFEA6C /* GroceryOrganizerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroceryOrganizerView.swift; sourceTree = "<group>"; };
+		30EEDC3E30229C0F00BFEA6C /* GroceryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroceryViewModel.swift; sourceTree = "<group>"; };
+		30EEDC4030229C0F00BFEA6C /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		30EEDC4230229C0F00BFEA6C /* KitchenHubView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KitchenHubView.swift; sourceTree = "<group>"; };
+		30EEDC4430229C0F00BFEA6C /* MealPlanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealPlanView.swift; sourceTree = "<group>"; };
+		30EEDC4630229C0F00BFEA6C /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		30EEDC4830229C0F00BFEA6C /* PantryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PantryView.swift; sourceTree = "<group>"; };
+		30EEDC4A30229C0F00BFEA6C /* CookingModeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CookingModeView.swift; sourceTree = "<group>"; };
+		30EEDC4B30229C0F00BFEA6C /* RecipeDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeDetailView.swift; sourceTree = "<group>"; };
+		30EEDC4C30229C0F00BFEA6C /* RecipeFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeFormView.swift; sourceTree = "<group>"; };
+		30EEDC4D30229C0F00BFEA6C /* RecipesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipesView.swift; sourceTree = "<group>"; };
+		30EEDC4E30229C0F00BFEA6C /* RecipesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipesViewModel.swift; sourceTree = "<group>"; };
+		30EEDC5030229C0F00BFEA6C /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		30EEDC5230229C0F00BFEA6C /* DishTimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DishTimerView.swift; sourceTree = "<group>"; };
+		30EEDC5330229C0F00BFEA6C /* DishTimerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DishTimerViewModel.swift; sourceTree = "<group>"; };
+		30EEDC5630229C0F00BFEA6C /* CalendarGateEvaluator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarGateEvaluator.swift; sourceTree = "<group>"; };
+		30EEDC5730229C0F00BFEA6C /* DeferredLaunchCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeferredLaunchCanvas.swift; sourceTree = "<group>"; };
+		30EEDC5830229C0F00BFEA6C /* LaunchDestination.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchDestination.swift; sourceTree = "<group>"; };
+		30EEDC5930229C0F00BFEA6C /* LaunchFlowResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchFlowResolver.swift; sourceTree = "<group>"; };
+		30EEDC5A30229C0F00BFEA6C /* LaunchFlowSecrets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchFlowSecrets.swift; sourceTree = "<group>"; };
+		30EEDC5B30229C0F00BFEA6C /* LaunchSessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchSessionStore.swift; sourceTree = "<group>"; };
+		30EEDC5C30229C0F00BFEA6C /* LaunchStagingState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchStagingState.swift; sourceTree = "<group>"; };
+		30EEDC5D30229C0F00BFEA6C /* RemoteEntryProbe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteEntryProbe.swift; sourceTree = "<group>"; };
+		30EEDC5E30229C0F00BFEA6C /* RemoteEntryURLComposer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteEntryURLComposer.swift; sourceTree = "<group>"; };
+		30EEDC5F30229C0F00BFEA6C /* RootWindowPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootWindowPresenter.swift; sourceTree = "<group>"; };
+		30EEDC6030229C0F00BFEA6C /* WebDocumentSurfaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebDocumentSurfaceView.swift; sourceTree = "<group>"; };
+		30EEDC6230229C0F00BFEA6C /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		30EEDC6330229C0F00BFEA6C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		30EEDC6430229C0F00BFEA6C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		30EEDC6530229C0F00BFEA6C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		30EEDC6630229C0F00BFEA6C /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		30EEDC6830229C0F00BFEA6C /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		30EEDC6A30229C0F00BFEA6C /* privacy_policy.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = privacy_policy.md; sourceTree = "<group>"; };
+		30EEDC6B30229C0F00BFEA6C /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		30EEDC6C30229C0F00BFEA6C /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
 		97672C4842D04FDB4C8E824B /* Pods-194ZypheraBloom.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-194ZypheraBloom.debug.xcconfig"; path = "Target Support Files/Pods-194ZypheraBloom/Pods-194ZypheraBloom.debug.xcconfig"; sourceTree = "<group>"; };
 		AF54F05D28682A9DA9359BBC /* Pods_194ZypheraBloom.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_194ZypheraBloom.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -163,7 +185,7 @@
 		30BE497B2FCA1F1100ED4307 = {
 			isa = PBXGroup;
 			children = (
-				30BE4B8B2FCA360F00ED4307 /* 194ZypheraBloom */,
+				30EEDC6D30229C0F00BFEA6C /* 194ZypheraBloom */,
 				30BE49852FCA1F1100ED4307 /* Products */,
 				F5DE9DDABB5BB951A59B43EA /* Pods */,
 				1122D608DFD3BCEFF502818C /* Frameworks */,
@@ -178,288 +200,307 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		30BE4B342FCA360F00ED4307 /* App */ = {
+		30EEDC0630229C0F00BFEA6C /* App */ = {
 			isa = PBXGroup;
 			children = (
-				30BE4B332FCA360F00ED4307 /* MainTabView.swift */,
+				30EEDC0530229C0F00BFEA6C /* MainTabView.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
 		};
-		30BE4B362FCA360F00ED4307 /* Background */ = {
+		30EEDC0830229C0F00BFEA6C /* Background */ = {
 			isa = PBXGroup;
 			children = (
-				30BE4B352FCA360F00ED4307 /* AppBackgroundView.swift */,
+				30EEDC0730229C0F00BFEA6C /* AppBackgroundView.swift */,
 			);
 			path = Background;
 			sourceTree = "<group>";
 		};
-		30BE4B382FCA360F00ED4307 /* Buttons */ = {
+		30EEDC0A30229C0F00BFEA6C /* Buttons */ = {
 			isa = PBXGroup;
 			children = (
-				30BE4B372FCA360F00ED4307 /* PrimaryButtonStyle.swift */,
+				30EEDC0930229C0F00BFEA6C /* PrimaryButtonStyle.swift */,
 			);
 			path = Buttons;
 			sourceTree = "<group>";
 		};
-		30BE4B3E2FCA360F00ED4307 /* Cells */ = {
+		30EEDC1030229C0F00BFEA6C /* Cells */ = {
 			isa = PBXGroup;
 			children = (
-				30BE4B392FCA360F00ED4307 /* GroceryListCell.swift */,
-				30BE4B3A2FCA360F00ED4307 /* HomeWidgets.swift */,
-				30BE4B3B2FCA360F00ED4307 /* RecipeListCell.swift */,
-				30BE4B3C2FCA360F00ED4307 /* SharedListCells.swift */,
-				30BE4B3D2FCA360F00ED4307 /* TimerListCell.swift */,
+				30EEDC0B30229C0F00BFEA6C /* GroceryListCell.swift */,
+				30EEDC0C30229C0F00BFEA6C /* HomeWidgets.swift */,
+				30EEDC0D30229C0F00BFEA6C /* RecipeListCell.swift */,
+				30EEDC0E30229C0F00BFEA6C /* SharedListCells.swift */,
+				30EEDC0F30229C0F00BFEA6C /* TimerListCell.swift */,
 			);
 			path = Cells;
 			sourceTree = "<group>";
 		};
-		30BE4B412FCA360F00ED4307 /* Design */ = {
+		30EEDC1430229C0F00BFEA6C /* Design */ = {
 			isa = PBXGroup;
 			children = (
-				30BE4B3F2FCA360F00ED4307 /* AppCardModifier.swift */,
-				30BE4B402FCA360F00ED4307 /* AppDepthStyle.swift */,
-				30BE4BCD2FCA360F00ED4307 /* AppFeatureIllustration.swift */,
+				30EEDC1130229C0F00BFEA6C /* AppCardModifier.swift */,
+				30EEDC1230229C0F00BFEA6C /* AppDepthStyle.swift */,
+				30EEDC1330229C0F00BFEA6C /* AppFeatureIllustration.swift */,
 			);
 			path = Design;
 			sourceTree = "<group>";
 		};
-		30BE4B462FCA360F00ED4307 /* Feedback */ = {
+		30EEDC1930229C0F00BFEA6C /* Feedback */ = {
 			isa = PBXGroup;
 			children = (
-				30BE4B422FCA360F00ED4307 /* AchievementBannerView.swift */,
-				30BE4B432FCA360F00ED4307 /* ConfettiView.swift */,
-				30BE4B442FCA360F00ED4307 /* StarBurstView.swift */,
-				30BE4B452FCA360F00ED4307 /* SuccessCheckmarkOverlay.swift */,
+				30EEDC1530229C0F00BFEA6C /* AchievementBannerView.swift */,
+				30EEDC1630229C0F00BFEA6C /* ConfettiView.swift */,
+				30EEDC1730229C0F00BFEA6C /* StarBurstView.swift */,
+				30EEDC1830229C0F00BFEA6C /* SuccessCheckmarkOverlay.swift */,
 			);
 			path = Feedback;
 			sourceTree = "<group>";
 		};
-		30BE4B482FCA360F00ED4307 /* Modifiers */ = {
+		30EEDC1B30229C0F00BFEA6C /* Modifiers */ = {
 			isa = PBXGroup;
 			children = (
-				30BE4B472FCA360F00ED4307 /* ShakeEffect.swift */,
+				30EEDC1A30229C0F00BFEA6C /* ShakeEffect.swift */,
 			);
 			path = Modifiers;
 			sourceTree = "<group>";
 		};
-		30BE4B4A2FCA360F00ED4307 /* Navigation */ = {
+		30EEDC1D30229C0F00BFEA6C /* Navigation */ = {
 			isa = PBXGroup;
 			children = (
-				30BE4B492FCA360F00ED4307 /* CustomTabBar.swift */,
+				30EEDC1C30229C0F00BFEA6C /* CustomTabBar.swift */,
 			);
 			path = Navigation;
 			sourceTree = "<group>";
 		};
-		30BE4B4B2FCA360F00ED4307 /* Components */ = {
+		30EEDC1E30229C0F00BFEA6C /* Components */ = {
 			isa = PBXGroup;
 			children = (
-				30BE4B362FCA360F00ED4307 /* Background */,
-				30BE4B382FCA360F00ED4307 /* Buttons */,
-				30BE4B3E2FCA360F00ED4307 /* Cells */,
-				30BE4B412FCA360F00ED4307 /* Design */,
-				30BE4B462FCA360F00ED4307 /* Feedback */,
-				30BE4B482FCA360F00ED4307 /* Modifiers */,
-				30BE4B4A2FCA360F00ED4307 /* Navigation */,
+				30EEDC0830229C0F00BFEA6C /* Background */,
+				30EEDC0A30229C0F00BFEA6C /* Buttons */,
+				30EEDC1030229C0F00BFEA6C /* Cells */,
+				30EEDC1430229C0F00BFEA6C /* Design */,
+				30EEDC1930229C0F00BFEA6C /* Feedback */,
+				30EEDC1B30229C0F00BFEA6C /* Modifiers */,
+				30EEDC1D30229C0F00BFEA6C /* Navigation */,
 			);
 			path = Components;
 			sourceTree = "<group>";
 		};
-		30BE4B4D2FCA360F00ED4307 /* Constants */ = {
+		30EEDC2030229C0F00BFEA6C /* Constants */ = {
 			isa = PBXGroup;
 			children = (
-				30BE4B4C2FCA360F00ED4307 /* AppExternalLink.swift */,
+				30EEDC1F30229C0F00BFEA6C /* AppExternalLink.swift */,
 			);
 			path = Constants;
 			sourceTree = "<group>";
 		};
-		30BE4B4F2FCA360F00ED4307 /* Extensions */ = {
+		30EEDC2230229C0F00BFEA6C /* Extensions */ = {
 			isa = PBXGroup;
 			children = (
-				30BE4B4E2FCA360F00ED4307 /* Notification+DataReset.swift */,
+				30EEDC2130229C0F00BFEA6C /* Notification+DataReset.swift */,
 			);
 			path = Extensions;
 			sourceTree = "<group>";
 		};
-		30BE4B5A2FCA360F00ED4307 /* Models */ = {
+		30EEDC2E30229C0F00BFEA6C /* Models */ = {
 			isa = PBXGroup;
 			children = (
-				30BE4B502FCA360F00ED4307 /* AchievementDefinition.swift */,
-				30BE4B512FCA360F00ED4307 /* CookingLogEntry.swift */,
-				30BE4B522FCA360F00ED4307 /* DishTimerItem.swift */,
-				30BE4B532FCA360F00ED4307 /* GroceryItem.swift */,
-				30BE4B542FCA360F00ED4307 /* GroceryTemplate.swift */,
-				30BE4B552FCA360F00ED4307 /* MealPlanDay.swift */,
-				30BE4B562FCA360F00ED4307 /* PantryItem.swift */,
-				30BE4B572FCA360F00ED4307 /* Recipe.swift */,
-				30BE4B582FCA360F00ED4307 /* RecipeTag.swift */,
-				30BE4BCE2FCA360F00ED4307 /* StarterRecipeCatalog.swift */,
-				30BE4B592FCA360F00ED4307 /* TimerPreset.swift */,
+				30EEDC2330229C0F00BFEA6C /* AchievementDefinition.swift */,
+				30EEDC2430229C0F00BFEA6C /* CookingLogEntry.swift */,
+				30EEDC2530229C0F00BFEA6C /* DishTimerItem.swift */,
+				30EEDC2630229C0F00BFEA6C /* GroceryItem.swift */,
+				30EEDC2730229C0F00BFEA6C /* GroceryTemplate.swift */,
+				30EEDC2830229C0F00BFEA6C /* MealPlanDay.swift */,
+				30EEDC2930229C0F00BFEA6C /* PantryItem.swift */,
+				30EEDC2A30229C0F00BFEA6C /* Recipe.swift */,
+				30EEDC2B30229C0F00BFEA6C /* RecipeTag.swift */,
+				30EEDC2C30229C0F00BFEA6C /* StarterRecipeCatalog.swift */,
+				30EEDC2D30229C0F00BFEA6C /* TimerPreset.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
 		};
-		30BE4B5C2FCA360F00ED4307 /* Persistence */ = {
+		30EEDC3030229C0F00BFEA6C /* Persistence */ = {
 			isa = PBXGroup;
 			children = (
-				30BE4B5B2FCA360F00ED4307 /* AppStorage.swift */,
+				30EEDC2F30229C0F00BFEA6C /* AppStorage.swift */,
 			);
 			path = Persistence;
 			sourceTree = "<group>";
 		};
-		30BE4B612FCA360F00ED4307 /* Services */ = {
+		30EEDC3730229C0F00BFEA6C /* Services */ = {
 			isa = PBXGroup;
 			children = (
-				30BE4B5D2FCA360F00ED4307 /* AchievementEvaluator.swift */,
-				30BE4B5E2FCA360F00ED4307 /* FeedbackManager.swift */,
-				30BE4B5F2FCA360F00ED4307 /* GroceryGenerator.swift */,
-				30BE4BD02FCA360F00ED4307 /* IngredientSwapAdvisor.swift */,
-				30BE4B602FCA360F00ED4307 /* PortionScaler.swift */,
-				30BE4BCF2FCA360F00ED4307 /* WeeklyBloomScore.swift */,
+				30EEDC3130229C0F00BFEA6C /* AchievementEvaluator.swift */,
+				30EEDC3230229C0F00BFEA6C /* FeedbackManager.swift */,
+				30EEDC3330229C0F00BFEA6C /* GroceryGenerator.swift */,
+				30EEDC3430229C0F00BFEA6C /* IngredientSwapAdvisor.swift */,
+				30EEDC3530229C0F00BFEA6C /* PortionScaler.swift */,
+				30EEDC3630229C0F00BFEA6C /* WeeklyBloomScore.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
 		};
-		30BE4B622FCA360F00ED4307 /* Core */ = {
+		30EEDC3830229C0F00BFEA6C /* Core */ = {
 			isa = PBXGroup;
 			children = (
-				30BE4B4D2FCA360F00ED4307 /* Constants */,
-				30BE4B4F2FCA360F00ED4307 /* Extensions */,
-				30BE4B5A2FCA360F00ED4307 /* Models */,
-				30BE4B5C2FCA360F00ED4307 /* Persistence */,
-				30BE4B612FCA360F00ED4307 /* Services */,
+				30EEDC2030229C0F00BFEA6C /* Constants */,
+				30EEDC2230229C0F00BFEA6C /* Extensions */,
+				30EEDC2E30229C0F00BFEA6C /* Models */,
+				30EEDC3030229C0F00BFEA6C /* Persistence */,
+				30EEDC3730229C0F00BFEA6C /* Services */,
 			);
 			path = Core;
 			sourceTree = "<group>";
 		};
-		30BE4B642FCA360F00ED4307 /* Achievements */ = {
+		30EEDC3A30229C0F00BFEA6C /* Achievements */ = {
 			isa = PBXGroup;
 			children = (
-				30BE4B632FCA360F00ED4307 /* AchievementsView.swift */,
+				30EEDC3930229C0F00BFEA6C /* AchievementsView.swift */,
 			);
 			path = Achievements;
 			sourceTree = "<group>";
 		};
-		30BE4B662FCA360F00ED4307 /* CookingLog */ = {
+		30EEDC3C30229C0F00BFEA6C /* CookingLog */ = {
 			isa = PBXGroup;
 			children = (
-				30BE4B652FCA360F00ED4307 /* CookingLogView.swift */,
+				30EEDC3B30229C0F00BFEA6C /* CookingLogView.swift */,
 			);
 			path = CookingLog;
 			sourceTree = "<group>";
 		};
-		30BE4B692FCA360F00ED4307 /* Grocery */ = {
+		30EEDC3F30229C0F00BFEA6C /* Grocery */ = {
 			isa = PBXGroup;
 			children = (
-				30BE4B672FCA360F00ED4307 /* GroceryOrganizerView.swift */,
-				30BE4B682FCA360F00ED4307 /* GroceryViewModel.swift */,
+				30EEDC3D30229C0F00BFEA6C /* GroceryOrganizerView.swift */,
+				30EEDC3E30229C0F00BFEA6C /* GroceryViewModel.swift */,
 			);
 			path = Grocery;
 			sourceTree = "<group>";
 		};
-		30BE4B6B2FCA360F00ED4307 /* Home */ = {
+		30EEDC4130229C0F00BFEA6C /* Home */ = {
 			isa = PBXGroup;
 			children = (
-				30BE4B6A2FCA360F00ED4307 /* HomeView.swift */,
+				30EEDC4030229C0F00BFEA6C /* HomeView.swift */,
 			);
 			path = Home;
 			sourceTree = "<group>";
 		};
-		30BE4B6D2FCA360F00ED4307 /* Kitchen */ = {
+		30EEDC4330229C0F00BFEA6C /* Kitchen */ = {
 			isa = PBXGroup;
 			children = (
-				30BE4B6C2FCA360F00ED4307 /* KitchenHubView.swift */,
+				30EEDC4230229C0F00BFEA6C /* KitchenHubView.swift */,
 			);
 			path = Kitchen;
 			sourceTree = "<group>";
 		};
-		30BE4B6F2FCA360F00ED4307 /* MealPlan */ = {
+		30EEDC4530229C0F00BFEA6C /* MealPlan */ = {
 			isa = PBXGroup;
 			children = (
-				30BE4B6E2FCA360F00ED4307 /* MealPlanView.swift */,
+				30EEDC4430229C0F00BFEA6C /* MealPlanView.swift */,
 			);
 			path = MealPlan;
 			sourceTree = "<group>";
 		};
-		30BE4B712FCA360F00ED4307 /* Onboarding */ = {
+		30EEDC4730229C0F00BFEA6C /* Onboarding */ = {
 			isa = PBXGroup;
 			children = (
-				30BE4B702FCA360F00ED4307 /* OnboardingView.swift */,
+				30EEDC4630229C0F00BFEA6C /* OnboardingView.swift */,
 			);
 			path = Onboarding;
 			sourceTree = "<group>";
 		};
-		30BE4B732FCA360F00ED4307 /* Pantry */ = {
+		30EEDC4930229C0F00BFEA6C /* Pantry */ = {
 			isa = PBXGroup;
 			children = (
-				30BE4B722FCA360F00ED4307 /* PantryView.swift */,
+				30EEDC4830229C0F00BFEA6C /* PantryView.swift */,
 			);
 			path = Pantry;
 			sourceTree = "<group>";
 		};
-		30BE4B792FCA360F00ED4307 /* Recipes */ = {
+		30EEDC4F30229C0F00BFEA6C /* Recipes */ = {
 			isa = PBXGroup;
 			children = (
-				30BE4B742FCA360F00ED4307 /* CookingModeView.swift */,
-				30BE4B752FCA360F00ED4307 /* RecipeDetailView.swift */,
-				30BE4B762FCA360F00ED4307 /* RecipeFormView.swift */,
-				30BE4B772FCA360F00ED4307 /* RecipesView.swift */,
-				30BE4B782FCA360F00ED4307 /* RecipesViewModel.swift */,
+				30EEDC4A30229C0F00BFEA6C /* CookingModeView.swift */,
+				30EEDC4B30229C0F00BFEA6C /* RecipeDetailView.swift */,
+				30EEDC4C30229C0F00BFEA6C /* RecipeFormView.swift */,
+				30EEDC4D30229C0F00BFEA6C /* RecipesView.swift */,
+				30EEDC4E30229C0F00BFEA6C /* RecipesViewModel.swift */,
 			);
 			path = Recipes;
 			sourceTree = "<group>";
 		};
-		30BE4B7B2FCA360F00ED4307 /* Settings */ = {
+		30EEDC5130229C0F00BFEA6C /* Settings */ = {
 			isa = PBXGroup;
 			children = (
-				30BE4B7A2FCA360F00ED4307 /* SettingsView.swift */,
+				30EEDC5030229C0F00BFEA6C /* SettingsView.swift */,
 			);
 			path = Settings;
 			sourceTree = "<group>";
 		};
-		30BE4B7E2FCA360F00ED4307 /* Timer */ = {
+		30EEDC5430229C0F00BFEA6C /* Timer */ = {
 			isa = PBXGroup;
 			children = (
-				30BE4B7C2FCA360F00ED4307 /* DishTimerView.swift */,
-				30BE4B7D2FCA360F00ED4307 /* DishTimerViewModel.swift */,
+				30EEDC5230229C0F00BFEA6C /* DishTimerView.swift */,
+				30EEDC5330229C0F00BFEA6C /* DishTimerViewModel.swift */,
 			);
 			path = Timer;
 			sourceTree = "<group>";
 		};
-		30BE4B7F2FCA360F00ED4307 /* Features */ = {
+		30EEDC5530229C0F00BFEA6C /* Features */ = {
 			isa = PBXGroup;
 			children = (
-				30BE4B642FCA360F00ED4307 /* Achievements */,
-				30BE4B662FCA360F00ED4307 /* CookingLog */,
-				30BE4B692FCA360F00ED4307 /* Grocery */,
-				30BE4B6B2FCA360F00ED4307 /* Home */,
-				30BE4B6D2FCA360F00ED4307 /* Kitchen */,
-				30BE4B6F2FCA360F00ED4307 /* MealPlan */,
-				30BE4B712FCA360F00ED4307 /* Onboarding */,
-				30BE4B732FCA360F00ED4307 /* Pantry */,
-				30BE4B792FCA360F00ED4307 /* Recipes */,
-				30BE4B7B2FCA360F00ED4307 /* Settings */,
-				30BE4B7E2FCA360F00ED4307 /* Timer */,
+				30EEDC3A30229C0F00BFEA6C /* Achievements */,
+				30EEDC3C30229C0F00BFEA6C /* CookingLog */,
+				30EEDC3F30229C0F00BFEA6C /* Grocery */,
+				30EEDC4130229C0F00BFEA6C /* Home */,
+				30EEDC4330229C0F00BFEA6C /* Kitchen */,
+				30EEDC4530229C0F00BFEA6C /* MealPlan */,
+				30EEDC4730229C0F00BFEA6C /* Onboarding */,
+				30EEDC4930229C0F00BFEA6C /* Pantry */,
+				30EEDC4F30229C0F00BFEA6C /* Recipes */,
+				30EEDC5130229C0F00BFEA6C /* Settings */,
+				30EEDC5430229C0F00BFEA6C /* Timer */,
 			);
 			path = Features;
 			sourceTree = "<group>";
 		};
-		30BE4B8B2FCA360F00ED4307 /* 194ZypheraBloom */ = {
+		30EEDC6130229C0F00BFEA6C /* LaunchFlow */ = {
 			isa = PBXGroup;
 			children = (
-				30BE4B342FCA360F00ED4307 /* App */,
-				30BE4B4B2FCA360F00ED4307 /* Components */,
-				30BE4B622FCA360F00ED4307 /* Core */,
-				30BE4B7F2FCA360F00ED4307 /* Features */,
-				30BE4B802FCA360F00ED4307 /* AppDelegate.swift */,
-				30BE4B812FCA360F00ED4307 /* Assets.xcassets */,
-				30BE4B822FCA360F00ED4307 /* ContentView.swift */,
-				30BE4B832FCA360F00ED4307 /* Info.plist */,
-				30BE4B852FCA360F00ED4307 /* LaunchScreen.storyboard */,
-				30BE4B872FCA360F00ED4307 /* Main.storyboard */,
-				30BE4B882FCA360F00ED4307 /* privacy_policy.md */,
-				30BE4B892FCA360F00ED4307 /* SceneDelegate.swift */,
-				30BE4B8A2FCA360F00ED4307 /* ViewController.swift */,
+				30EEDC5630229C0F00BFEA6C /* CalendarGateEvaluator.swift */,
+				30EEDC5730229C0F00BFEA6C /* DeferredLaunchCanvas.swift */,
+				30EEDC5830229C0F00BFEA6C /* LaunchDestination.swift */,
+				30EEDC5930229C0F00BFEA6C /* LaunchFlowResolver.swift */,
+				30EEDC5A30229C0F00BFEA6C /* LaunchFlowSecrets.swift */,
+				30EEDC5B30229C0F00BFEA6C /* LaunchSessionStore.swift */,
+				30EEDC5C30229C0F00BFEA6C /* LaunchStagingState.swift */,
+				30EEDC5D30229C0F00BFEA6C /* RemoteEntryProbe.swift */,
+				30EEDC5E30229C0F00BFEA6C /* RemoteEntryURLComposer.swift */,
+				30EEDC5F30229C0F00BFEA6C /* RootWindowPresenter.swift */,
+				30EEDC6030229C0F00BFEA6C /* WebDocumentSurfaceView.swift */,
+			);
+			path = LaunchFlow;
+			sourceTree = "<group>";
+		};
+		30EEDC6D30229C0F00BFEA6C /* 194ZypheraBloom */ = {
+			isa = PBXGroup;
+			children = (
+				30EEDC0630229C0F00BFEA6C /* App */,
+				30EEDC1E30229C0F00BFEA6C /* Components */,
+				30EEDC3830229C0F00BFEA6C /* Core */,
+				30EEDC5530229C0F00BFEA6C /* Features */,
+				30EEDC6130229C0F00BFEA6C /* LaunchFlow */,
+				30EEDC6230229C0F00BFEA6C /* AppDelegate.swift */,
+				30EEDC6330229C0F00BFEA6C /* Assets.xcassets */,
+				30EEDC6430229C0F00BFEA6C /* ContentView.swift */,
+				30EEDC6530229C0F00BFEA6C /* Info.plist */,
+				30EEDC6730229C0F00BFEA6C /* LaunchScreen.storyboard */,
+				30EEDC6930229C0F00BFEA6C /* Main.storyboard */,
+				30EEDC6A30229C0F00BFEA6C /* privacy_policy.md */,
+				30EEDC6B30229C0F00BFEA6C /* SceneDelegate.swift */,
+				30EEDC6C30229C0F00BFEA6C /* ViewController.swift */,
 			);
 			path = 194ZypheraBloom;
 			sourceTree = "<group>";
@@ -532,10 +573,10 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				30BE4B8C2FCA360F00ED4307 /* Assets.xcassets in Resources */,
-				30BE4B8E2FCA360F00ED4307 /* LaunchScreen.storyboard in Resources */,
-				30BE4B8F2FCA360F00ED4307 /* Main.storyboard in Resources */,
-				30BE4B902FCA360F00ED4307 /* privacy_policy.md in Resources */,
+				30EEDCB330229C0F00BFEA6C /* Assets.xcassets in Resources */,
+				30EEDCB530229C0F00BFEA6C /* LaunchScreen.storyboard in Resources */,
+				30EEDCB630229C0F00BFEA6C /* Main.storyboard in Resources */,
+				30EEDCB730229C0F00BFEA6C /* privacy_policy.md in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -571,82 +612,93 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				30BE4B912FCA360F00ED4307 /* MainTabView.swift in Sources */,
-				30BE4B922FCA360F00ED4307 /* AppBackgroundView.swift in Sources */,
-				30BE4B932FCA360F00ED4307 /* PrimaryButtonStyle.swift in Sources */,
-				30BE4B942FCA360F00ED4307 /* GroceryListCell.swift in Sources */,
-				30BE4B952FCA360F00ED4307 /* HomeWidgets.swift in Sources */,
-				30BE4B962FCA360F00ED4307 /* RecipeListCell.swift in Sources */,
-				30BE4B972FCA360F00ED4307 /* SharedListCells.swift in Sources */,
-				30BE4B982FCA360F00ED4307 /* TimerListCell.swift in Sources */,
-				30BE4B992FCA360F00ED4307 /* AppCardModifier.swift in Sources */,
-				30BE4B9A2FCA360F00ED4307 /* AppDepthStyle.swift in Sources */,
-				30BE4B9B2FCA360F00ED4307 /* AchievementBannerView.swift in Sources */,
-				30BE4B9C2FCA360F00ED4307 /* ConfettiView.swift in Sources */,
-				30BE4B9D2FCA360F00ED4307 /* StarBurstView.swift in Sources */,
-				30BE4B9E2FCA360F00ED4307 /* SuccessCheckmarkOverlay.swift in Sources */,
-				30BE4B9F2FCA360F00ED4307 /* ShakeEffect.swift in Sources */,
-				30BE4BA02FCA360F00ED4307 /* CustomTabBar.swift in Sources */,
-				30BE4BA12FCA360F00ED4307 /* AppExternalLink.swift in Sources */,
-				30BE4BA22FCA360F00ED4307 /* Notification+DataReset.swift in Sources */,
-				30BE4BA32FCA360F00ED4307 /* AchievementDefinition.swift in Sources */,
-				30BE4BA42FCA360F00ED4307 /* CookingLogEntry.swift in Sources */,
-				30BE4BA52FCA360F00ED4307 /* DishTimerItem.swift in Sources */,
-				30BE4BA62FCA360F00ED4307 /* GroceryItem.swift in Sources */,
-				30BE4BA72FCA360F00ED4307 /* GroceryTemplate.swift in Sources */,
-				30BE4BA82FCA360F00ED4307 /* MealPlanDay.swift in Sources */,
-				30BE4BA92FCA360F00ED4307 /* PantryItem.swift in Sources */,
-				30BE4BAA2FCA360F00ED4307 /* Recipe.swift in Sources */,
-				30BE4BAB2FCA360F00ED4307 /* RecipeTag.swift in Sources */,
-				30BE4BAC2FCA360F00ED4307 /* TimerPreset.swift in Sources */,
-				30BE4BAD2FCA360F00ED4307 /* AppStorage.swift in Sources */,
-				30BE4BAE2FCA360F00ED4307 /* AchievementEvaluator.swift in Sources */,
-				30BE4BAF2FCA360F00ED4307 /* FeedbackManager.swift in Sources */,
-				30BE4BB02FCA360F00ED4307 /* GroceryGenerator.swift in Sources */,
-				30BE4BB12FCA360F00ED4307 /* PortionScaler.swift in Sources */,
-				30BE4BB22FCA360F00ED4307 /* AchievementsView.swift in Sources */,
-				30BE4BB32FCA360F00ED4307 /* CookingLogView.swift in Sources */,
-				30BE4BB42FCA360F00ED4307 /* GroceryOrganizerView.swift in Sources */,
-				30BE4BB52FCA360F00ED4307 /* GroceryViewModel.swift in Sources */,
-				30BE4BB62FCA360F00ED4307 /* HomeView.swift in Sources */,
-				30BE4BB72FCA360F00ED4307 /* KitchenHubView.swift in Sources */,
-				30BE4BB82FCA360F00ED4307 /* MealPlanView.swift in Sources */,
-				30BE4BB92FCA360F00ED4307 /* OnboardingView.swift in Sources */,
-				30BE4BBA2FCA360F00ED4307 /* PantryView.swift in Sources */,
-				30BE4BBB2FCA360F00ED4307 /* CookingModeView.swift in Sources */,
-				30BE4BBC2FCA360F00ED4307 /* RecipeDetailView.swift in Sources */,
-				30BE4BBD2FCA360F00ED4307 /* RecipeFormView.swift in Sources */,
-				30BE4BBE2FCA360F00ED4307 /* RecipesView.swift in Sources */,
-				30BE4BBF2FCA360F00ED4307 /* RecipesViewModel.swift in Sources */,
-				30BE4BC02FCA360F00ED4307 /* SettingsView.swift in Sources */,
-				30BE4BC12FCA360F00ED4307 /* DishTimerView.swift in Sources */,
-				30BE4BC22FCA360F00ED4307 /* DishTimerViewModel.swift in Sources */,
-				30BE4BC32FCA360F00ED4307 /* AppDelegate.swift in Sources */,
-				30BE4BC42FCA360F00ED4307 /* ContentView.swift in Sources */,
-				30BE4BC52FCA360F00ED4307 /* SceneDelegate.swift in Sources */,
-				30BE4BC62FCA360F00ED4307 /* ViewController.swift in Sources */,
-				30BE4BC72FCA360F00ED4307 /* AppFeatureIllustration.swift in Sources */,
-				30BE4BC82FCA360F00ED4307 /* StarterRecipeCatalog.swift in Sources */,
-				30BE4BC92FCA360F00ED4307 /* WeeklyBloomScore.swift in Sources */,
-				30BE4BCA2FCA360F00ED4307 /* IngredientSwapAdvisor.swift in Sources */,
+				30EEDC6E30229C0F00BFEA6C /* MainTabView.swift in Sources */,
+				30EEDC6F30229C0F00BFEA6C /* AppBackgroundView.swift in Sources */,
+				30EEDC7030229C0F00BFEA6C /* PrimaryButtonStyle.swift in Sources */,
+				30EEDC7130229C0F00BFEA6C /* GroceryListCell.swift in Sources */,
+				30EEDC7230229C0F00BFEA6C /* HomeWidgets.swift in Sources */,
+				30EEDC7330229C0F00BFEA6C /* RecipeListCell.swift in Sources */,
+				30EEDC7430229C0F00BFEA6C /* SharedListCells.swift in Sources */,
+				30EEDC7530229C0F00BFEA6C /* TimerListCell.swift in Sources */,
+				30EEDC7630229C0F00BFEA6C /* AppCardModifier.swift in Sources */,
+				30EEDC7730229C0F00BFEA6C /* AppDepthStyle.swift in Sources */,
+				30EEDC7830229C0F00BFEA6C /* AppFeatureIllustration.swift in Sources */,
+				30EEDC7930229C0F00BFEA6C /* AchievementBannerView.swift in Sources */,
+				30EEDC7A30229C0F00BFEA6C /* ConfettiView.swift in Sources */,
+				30EEDC7B30229C0F00BFEA6C /* StarBurstView.swift in Sources */,
+				30EEDC7C30229C0F00BFEA6C /* SuccessCheckmarkOverlay.swift in Sources */,
+				30EEDC7D30229C0F00BFEA6C /* ShakeEffect.swift in Sources */,
+				30EEDC7E30229C0F00BFEA6C /* CustomTabBar.swift in Sources */,
+				30EEDC7F30229C0F00BFEA6C /* AppExternalLink.swift in Sources */,
+				30EEDC8030229C0F00BFEA6C /* Notification+DataReset.swift in Sources */,
+				30EEDC8130229C0F00BFEA6C /* AchievementDefinition.swift in Sources */,
+				30EEDC8230229C0F00BFEA6C /* CookingLogEntry.swift in Sources */,
+				30EEDC8330229C0F00BFEA6C /* DishTimerItem.swift in Sources */,
+				30EEDC8430229C0F00BFEA6C /* GroceryItem.swift in Sources */,
+				30EEDC8530229C0F00BFEA6C /* GroceryTemplate.swift in Sources */,
+				30EEDC8630229C0F00BFEA6C /* MealPlanDay.swift in Sources */,
+				30EEDC8730229C0F00BFEA6C /* PantryItem.swift in Sources */,
+				30EEDC8830229C0F00BFEA6C /* Recipe.swift in Sources */,
+				30EEDC8930229C0F00BFEA6C /* RecipeTag.swift in Sources */,
+				30EEDC8A30229C0F00BFEA6C /* StarterRecipeCatalog.swift in Sources */,
+				30EEDC8B30229C0F00BFEA6C /* TimerPreset.swift in Sources */,
+				30EEDC8C30229C0F00BFEA6C /* AppStorage.swift in Sources */,
+				30EEDC8D30229C0F00BFEA6C /* AchievementEvaluator.swift in Sources */,
+				30EEDC8E30229C0F00BFEA6C /* FeedbackManager.swift in Sources */,
+				30EEDC8F30229C0F00BFEA6C /* GroceryGenerator.swift in Sources */,
+				30EEDC9030229C0F00BFEA6C /* IngredientSwapAdvisor.swift in Sources */,
+				30EEDC9130229C0F00BFEA6C /* PortionScaler.swift in Sources */,
+				30EEDC9230229C0F00BFEA6C /* WeeklyBloomScore.swift in Sources */,
+				30EEDC9330229C0F00BFEA6C /* AchievementsView.swift in Sources */,
+				30EEDC9430229C0F00BFEA6C /* CookingLogView.swift in Sources */,
+				30EEDC9530229C0F00BFEA6C /* GroceryOrganizerView.swift in Sources */,
+				30EEDC9630229C0F00BFEA6C /* GroceryViewModel.swift in Sources */,
+				30EEDC9730229C0F00BFEA6C /* HomeView.swift in Sources */,
+				30EEDC9830229C0F00BFEA6C /* KitchenHubView.swift in Sources */,
+				30EEDC9930229C0F00BFEA6C /* MealPlanView.swift in Sources */,
+				30EEDC9A30229C0F00BFEA6C /* OnboardingView.swift in Sources */,
+				30EEDC9B30229C0F00BFEA6C /* PantryView.swift in Sources */,
+				30EEDC9C30229C0F00BFEA6C /* CookingModeView.swift in Sources */,
+				30EEDC9D30229C0F00BFEA6C /* RecipeDetailView.swift in Sources */,
+				30EEDC9E30229C0F00BFEA6C /* RecipeFormView.swift in Sources */,
+				30EEDC9F30229C0F00BFEA6C /* RecipesView.swift in Sources */,
+				30EEDCA030229C0F00BFEA6C /* RecipesViewModel.swift in Sources */,
+				30EEDCA130229C0F00BFEA6C /* SettingsView.swift in Sources */,
+				30EEDCA230229C0F00BFEA6C /* DishTimerView.swift in Sources */,
+				30EEDCA330229C0F00BFEA6C /* DishTimerViewModel.swift in Sources */,
+				30EEDCA430229C0F00BFEA6C /* CalendarGateEvaluator.swift in Sources */,
+				30EEDCA530229C0F00BFEA6C /* DeferredLaunchCanvas.swift in Sources */,
+				30EEDCA630229C0F00BFEA6C /* LaunchDestination.swift in Sources */,
+				30EEDCA730229C0F00BFEA6C /* LaunchFlowResolver.swift in Sources */,
+				30EEDCA830229C0F00BFEA6C /* LaunchFlowSecrets.swift in Sources */,
+				30EEDCA930229C0F00BFEA6C /* LaunchSessionStore.swift in Sources */,
+				30EEDCAA30229C0F00BFEA6C /* LaunchStagingState.swift in Sources */,
+				30EEDCAB30229C0F00BFEA6C /* RemoteEntryProbe.swift in Sources */,
+				30EEDCAC30229C0F00BFEA6C /* RemoteEntryURLComposer.swift in Sources */,
+				30EEDCAD30229C0F00BFEA6C /* RootWindowPresenter.swift in Sources */,
+				30EEDCAE30229C0F00BFEA6C /* WebDocumentSurfaceView.swift in Sources */,
+				30EEDCAF30229C0F00BFEA6C /* AppDelegate.swift in Sources */,
+				30EEDCB030229C0F00BFEA6C /* ContentView.swift in Sources */,
+				30EEDCB130229C0F00BFEA6C /* SceneDelegate.swift in Sources */,
+				30EEDCB230229C0F00BFEA6C /* ViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXVariantGroup section */
-		30BE4B852FCA360F00ED4307 /* LaunchScreen.storyboard */ = {
+		30EEDC6730229C0F00BFEA6C /* LaunchScreen.storyboard */ = {
 			isa = PBXVariantGroup;
 			children = (
-				30BE4B842FCA360F00ED4307 /* Base */,
+				30EEDC6630229C0F00BFEA6C /* Base */,
 			);
 			name = LaunchScreen.storyboard;
 			sourceTree = "<group>";
 		};
-		30BE4B872FCA360F00ED4307 /* Main.storyboard */ = {
+		30EEDC6930229C0F00BFEA6C /* Main.storyboard */ = {
 			isa = PBXVariantGroup;
 			children = (
-				30BE4B862FCA360F00ED4307 /* Base */,
+				30EEDC6830229C0F00BFEA6C /* Base */,
 			);
 			name = Main.storyboard;
 			sourceTree = "<group>";
@@ -677,7 +729,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 2.0;
+				MARKETING_VERSION = 2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mik.z8ph3r8bl00m;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -717,7 +769,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 2.0;
+				MARKETING_VERSION = 2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.mik.z8ph3r8bl00m;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
